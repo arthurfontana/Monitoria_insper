@@ -88,8 +88,6 @@ TEMPLATE = """<!DOCTYPE html>
 <script>
 {app_line}
 </script>
-<script src="../config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../assets/empresa.js"></script>
 </body>
 </html>

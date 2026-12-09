@@ -374,23 +374,25 @@ window.addEventListener('scroll',spy,{passive:true});window.addEventListener('re
 // notes persistence → ver Sync (final do arquivo)
 document.getElementById('btnPrint').onclick=()=>window.print();
 
-/* ============ Sincronização do grupo (Supabase) ============
- * Fonte da verdade: tabela public.monitoria_respostas (ver supabase/schema.sql).
+/* ============ Sincronização do grupo ============
+ * Banco: Upstash Redis compartilhado com o app de inglês, sempre via /api/respostas
+ * (o token fica só no servidor; ver docs/banco-de-dados-compartilhado.md).
  * - Cada bloco com [data-save-group] tem um botão "Salvar" que grava todos os
  *   campos [data-note] do bloco de uma vez.
- * - Quem está com a página aberta recebe a gravação em tempo real (Realtime).
+ * - As páginas abertas buscam novidades a cada poucos segundos e mostram o que
+ *   os colegas salvaram, sem recarregar.
  * - O que a pessoa digitou e ainda não salvou fica como rascunho no navegador
- *   (localStorage) e nunca é sobrescrito por uma atualização de colega: nesse
- *   caso aparece o aviso "um colega salvou outra versão" com a opção de carregar.
- * - Sem config.js (ou sem rede), a página funciona como antes: salva só neste
- *   navegador.
+ *   (localStorage) e nunca é sobrescrito pela versão de um colega: nesse caso
+ *   aparece o aviso "um colega salvou outra versão" com a opção de carregar.
+ * - Sem banco configurado (ou sem rede), a página funciona como a original:
+ *   salva só neste navegador.
  */
 const Sync=(()=>{
- const CFG=window.MONITORIA_CONFIG||{};
+ const API='/api/respostas';
+ const POLL_ATIVO=window.__MONITORIA_POLL_MS||5000, POLL_OCIOSO=20000, OCIOSO_APOS=10*60*1000;
  const EMPRESA=A.meta.key;
  const qs=new URLSearchParams(location.search);
- const TURMA=(qs.get('turma')||CFG.turma||'principal').trim().slice(0,40)||'principal';
- const TABLE='monitoria_respostas';
+ const TURMA=(qs.get('turma')||'principal').trim().toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,40)||'principal';
  const LS_DRAFT='ic_draft_'+EMPRESA+'_'+TURMA;   // edições não salvas
  const LS_CACHE='ic_notes_'+EMPRESA;              // mesmo nome da versão original (cópia local)
  const LS_AUTOR='ic_autor';
@@ -402,9 +404,20 @@ const Sync=(()=>{
  const read=(k,fb)=>{try{return JSON.parse(localStorage.getItem(k)||'')||fb}catch(e){return fb}};
  const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  let drafts=read(LS_DRAFT,{});
+ let lastDrafts={...drafts};
+ // grava só o que ESTA aba mudou (outra aba da mesma pessoa pode ter rascunhos próprios)
+ function persistDrafts(){
+  const cur=read(LS_DRAFT,{});
+  new Set([...Object.keys(drafts),...Object.keys(lastDrafts)]).forEach(k=>{
+   if(drafts[k]!==lastDrafts[k]){if(k in drafts)cur[k]=drafts[k];else delete cur[k];}
+  });
+  write(LS_DRAFT,cur);lastDrafts={...drafts};
+ }
  let remote={};            // campo -> {valor, autor, updated_at}
  let cache=read(LS_CACHE,{});
- let db=null, online=false, channel=null;
+ let mode='init';          // init | online | offline | local
+ let lastActivity=Date.now(), timer=null;
+ const online=()=>mode==='online';
  const pendingRemote={};   // grupo -> true quando um colega salvou por cima de um rascunho
 
  /* ---------- UI helpers ---------- */
@@ -414,7 +427,7 @@ const Sync=(()=>{
  function toast(msg){const t=$('toast');if(!t)return;t.innerHTML=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);}
  function setSync(state,label){const s=$('syncState');if(!s)return;s.dataset.state=state;s.querySelector('b').textContent=label;}
  function autor(){return ($('autor')&&$('autor').value.trim())||'';}
- function base(k){return remote[k]?remote[k].valor:(!online&&k in cache?cache[k]:defaults[k]);}
+ function base(k){return remote[k]?remote[k].valor:(!online()&&k in cache?cache[k]:defaults[k]);}
  function valueOf(k){return k in drafts?drafts[k]:base(k);}
  function isDirty(g){return keysOf(g).some(k=>k in drafts);}
  function lastInfo(g){let best=null;keysOf(g).forEach(k=>{const r=remote[k];if(r&&r.updated_at&&(!best||r.updated_at>best.updated_at))best=r;});return best;}
@@ -428,10 +441,10 @@ const Sync=(()=>{
    el.innerHTML=`⚠ ${esc((r&&r.autor)||'Um colega')} salvou outra versão${r?' às '+hhmm(r.updated_at):''}. <button type="button" class="linkbtn" data-load="${g}">Carregar versão do colega</button>`;
    return;
   }
-  if(dirty){el.className='sstatus dirty';el.textContent=online?'Alterações não salvas':'Alterações não salvas (modo local)';return;}
+  if(dirty){el.className='sstatus dirty';el.textContent=mode==='local'?'Alterações não salvas (modo local)':'Alterações não salvas';return;}
   const r=lastInfo(g);
-  if(r&&online){el.className='sstatus ok';el.textContent=`Salvo ✓ ${r.autor?'por '+r.autor+' ':''}às ${hhmm(r.updated_at)}`;}
-  else if(!online&&keysOf(g).some(k=>k in cache)){el.className='sstatus ok';el.textContent='Salvo neste navegador';}
+  if(r&&online()){el.className='sstatus ok';el.textContent=`Salvo ✓ ${r.autor?'por '+r.autor+' ':''}às ${hhmm(r.updated_at)}`;}
+  else if(!online()&&keysOf(g).some(k=>k in cache)){el.className='sstatus ok';el.textContent='Salvo neste navegador';}
   else{el.className='sstatus';el.textContent='';}
  }
  function renderAll(){[...new Set(fields.map(e=>groupOf(e.dataset.note)).filter(Boolean))].forEach(renderStatus);}
@@ -439,77 +452,115 @@ const Sync=(()=>{
  function flashGroup(g){const box=document.querySelector(`[data-save-group="${g}"]`);if(!box)return;box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');}
 
  /* ---------- dados ---------- */
- function ingest(row,fromRealtime){
-  const k=row.campo; if(!(k in byKey)) return;
+ // fromPeer: a versão veio de outra pessoa (aplica com aviso/destaque)
+ function ingest(row,fromPeer){
+  const k=row.campo; if(!(k in byKey)) return null;
   const prev=remote[k];
-  if(prev&&prev.updated_at&&row.updated_at&&row.updated_at<prev.updated_at) return; // evento antigo
+  if(prev&&prev.updated_at&&row.updated_at&&row.updated_at<=prev.updated_at&&prev.valor===row.valor) return null; // nada novo
+  if(prev&&prev.updated_at&&row.updated_at&&row.updated_at<prev.updated_at) return null;                           // resposta antiga (cache)
   const changed=!prev||prev.valor!==row.valor;
   remote[k]={valor:row.valor,autor:row.autor,updated_at:row.updated_at};
   cache[k]=row.valor;
   const g=groupOf(k);
   if(k in drafts){
    if(drafts[k]===row.valor){delete drafts[k];}
-   else if(fromRealtime&&changed&&g){pendingRemote[g]=true;}
-  }else{applyToField(k);if(fromRealtime&&changed&&g)flashGroup(g);}
+   else if(fromPeer&&changed&&g){pendingRemote[g]=true;}
+  }else{applyToField(k);if(fromPeer&&changed&&g)flashGroup(g);}
   if(k.startsWith('wacc_'))computeWACC();
   return changed?g:null;
  }
+ let loading=false;
  async function loadAll(){
-  if(!db) return;
-  const {data,error}=await db.from(TABLE).select('campo,valor,autor,updated_at').eq('empresa',EMPRESA).eq('turma',TURMA);
-  if(error){console.warn('[monitoria] leitura falhou',error);setSync('err','Sem conexão com o banco');online=false;renderAll();return;}
-  online=true;
-  data.forEach(r=>ingest(r,false));
-  fields.forEach(el=>applyToField(el.dataset.note)); computeWACC();
-  write(LS_DRAFT,drafts);write(LS_CACHE,cache);
-  renderAll();
+  if(loading||mode==='local') return; loading=true;
+  try{
+   const r=await fetch(`${API}?empresa=${encodeURIComponent(EMPRESA)}&turma=${encodeURIComponent(TURMA)}`,{headers:{accept:'application/json'}});
+   if(r.status===404||r.status===503){ // sem API (site estático) ou banco não configurado
+    if(mode==='init'){mode='local';setSync('local','Modo local (sem banco)');renderAll();}
+    return;
+   }
+   if(!r.ok) throw new Error('HTTP '+r.status);
+   const {rows}=await r.json();
+   const first=mode!=='online'; mode='online';
+   const changedGroups=new Set();
+   rows.forEach(row=>{const g=ingest(row,!first);if(g)changedGroups.add(g);});
+   if(first){fields.forEach(el=>applyToField(el.dataset.note));computeWACC();renderAll();}
+   else changedGroups.forEach(g=>{renderStatus(g);});
+   if(!first&&changedGroups.size){
+    const quem=[...new Set([...changedGroups].map(g=>{const i=lastInfo(g);return i&&i.autor;}).filter(Boolean))];
+    toast(`${esc(quem.join(', ')||'Um colega')} atualizou ${changedGroups.size>1?changedGroups.size+' blocos':'um bloco'}`);
+   }
+   persistDrafts();write(LS_CACHE,cache);
+   setSync('ok','Sincronizado');
+  }catch(err){
+   console.warn('[monitoria] leitura falhou',err);
+   if(mode!=='local'){ if(mode==='init')mode='offline'; setSync('warn','Sem conexão — tentando de novo'); }
+  }finally{loading=false;}
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(mode==='local'||document.visibilityState!=='visible') return;
+  const ocioso=Date.now()-lastActivity>OCIOSO_APOS;
+  timer=setTimeout(async()=>{await loadAll();schedule();},ocioso?POLL_OCIOSO:POLL_ATIVO);
  }
 
  /* ---------- salvar um bloco ---------- */
+ async function post(body){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const data=await r.json().catch(()=>({}));
+  return {status:r.status,data};
+ }
  async function saveGroup(g){
   const keys=keysOf(g).filter(k=>k in drafts); if(!keys.length) return;
   const btn=document.querySelector(`[data-save="${g}"]`);
-  if(!db||!online){ // modo local (comportamento original)
+  lastActivity=Date.now();
+  if(mode==='local'){ // comportamento original: só neste navegador
    keys.forEach(k=>{cache[k]=drafts[k];delete drafts[k];});
-   write(LS_CACHE,cache);write(LS_DRAFT,drafts);delete pendingRemote[g];renderStatus(g);
-   toast(db?'Sem conexão: salvo só neste navegador. Tente de novo quando a conexão voltar.':'Salvo neste navegador.');
+   write(LS_CACHE,cache);persistDrafts();delete pendingRemote[g];renderStatus(g);
+   toast('Salvo neste navegador.');
    return;
   }
   let nome=autor();
   if(!nome){nome=(prompt('Seu nome (aparece para o grupo quando você salva):')||'').trim().slice(0,60);
    if(nome){$('autor').value=nome;write(LS_AUTOR,nome);}}
+  // já existe aviso de versão do colega na tela → confirmar antes de sobrescrever
+  if(pendingRemote[g]){
+   const r=lastInfo(g);
+   if(!confirm(`${(r&&r.autor)||'Um colega'} salvou uma versão diferente deste bloco${r?' às '+hhmm(r.updated_at):''}.\n\nOK = substituir pela SUA versão\nCancelar = continuar editando (você pode carregar a versão do colega)`)) return;
+  }
   btn.disabled=true;btn.textContent='Salvando…';
   try{
-   // conferência de conflito: alguém salvou depois da versão que eu carreguei?
-   const {data:cur,error:e1}=await db.from(TABLE).select('campo,valor,autor,updated_at').eq('empresa',EMPRESA).eq('turma',TURMA).in('campo',keys);
-   if(e1) throw e1;
-   const clash=(cur||[]).filter(r=>{const mine=remote[r.campo];return r.valor!==drafts[r.campo]&&(pendingRemote[g]||!mine||mine.updated_at!==r.updated_at);});
-   if(clash.length){
-    const r=clash[0];
-    const ok=confirm(`${r.autor||'Um colega'} salvou uma versão diferente deste campo às ${hhmm(r.updated_at)}, depois que você começou a editar.\n\nOK = substituir pela SUA versão\nCancelar = manter a do colega (você pode carregá-la e mesclar)`);
-    if(!ok){cur.forEach(x=>ingest(x,true));write(LS_DRAFT,drafts);renderStatus(g);return;}
+   const campos={},baseV={};
+   keys.forEach(k=>{campos[k]=String(drafts[k]??'');baseV[k]=remote[k]?remote[k].updated_at:null;});
+   const body={empresa:EMPRESA,turma:TURMA,autor:nome,campos,base:baseV,force:!!pendingRemote[g]};
+   let {status,data}=await post(body);
+   if(status===409){ // alguém salvou depois que você começou a editar
+    const c=data.conflitos&&data.conflitos[0];
+    c&&data.conflitos.forEach(x=>{remote[x.campo]={valor:x.valor,autor:x.autor,updated_at:x.updated_at};cache[x.campo]=x.valor;});
+    const ok=confirm(`${(c&&c.autor)||'Um colega'} salvou uma versão diferente deste bloco${c?' às '+hhmm(c.updated_at):''}, depois que você começou a editar.\n\nOK = substituir pela SUA versão\nCancelar = manter a do colega (você pode carregá-la e mesclar)`);
+    if(!ok){pendingRemote[g]=true;write(LS_CACHE,cache);return;}
+    ({status,data}=await post({...body,force:true}));
    }
-   const rows=keys.map(k=>({empresa:EMPRESA,turma:TURMA,campo:k,valor:String(drafts[k]??''),autor:nome||null}));
-   const {data,error}=await db.from(TABLE).upsert(rows,{onConflict:'empresa,turma,campo'}).select('campo,valor,autor,updated_at');
-   if(error) throw error;
+   if(status!==200) throw new Error('HTTP '+status);
    keys.forEach(k=>delete drafts[k]);
-   (data||[]).forEach(r=>ingest(r,false));
+   (data.rows||[]).forEach(r=>ingest(r,false));
    delete pendingRemote[g];
-   write(LS_DRAFT,drafts);write(LS_CACHE,cache);
+   mode='online';setSync('ok','Sincronizado');
+   persistDrafts();write(LS_CACHE,cache);
    toast('Salvo para todo o grupo ✓');
   }catch(err){
    console.warn('[monitoria] gravação falhou',err);
    toast('Não foi possível salvar no banco. Seu texto continua aqui como rascunho; tente de novo.');
   }finally{btn.textContent='Salvar';renderStatus(g);}
  }
- function discardGroup(g){keysOf(g).forEach(k=>{delete drafts[k];applyToField(k);});delete pendingRemote[g];write(LS_DRAFT,drafts);if(g==='wacc')computeWACC();renderStatus(g);}
+ function discardGroup(g){keysOf(g).forEach(k=>{delete drafts[k];applyToField(k);});delete pendingRemote[g];persistDrafts();if(g==='wacc')computeWACC();renderStatus(g);}
 
  /* ---------- eventos da página ---------- */
  fields.forEach(el=>{
   const k=el.dataset.note;
   el.addEventListener('input',()=>{
+   lastActivity=Date.now();
    if(el.value===base(k)) delete drafts[k]; else drafts[k]=el.value;
-   write(LS_DRAFT,drafts);
+   persistDrafts();
    if(k.startsWith('wacc_'))computeWACC();
    const g=groupOf(k);if(g)renderStatus(g);
   });
@@ -520,12 +571,18 @@ const Sync=(()=>{
   const l=ev.target.closest('[data-load]');if(l){discardGroup(l.dataset.load);toast('Versão do colega carregada.');}
  });
  window.addEventListener('beforeunload',ev=>{if(Object.keys(drafts).length){ev.preventDefault();ev.returnValue='';}});
+ ['scroll','pointerdown','keydown'].forEach(t=>window.addEventListener(t,()=>{
+  const estavaOcioso=Date.now()-lastActivity>OCIOSO_APOS; lastActivity=Date.now();
+  if(estavaOcioso){loadAll();schedule();}
+ },{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadAll();schedule();}else clearTimeout(timer);});
+ window.addEventListener('online',()=>{loadAll();schedule();});
 
  $('btnClear').onclick=()=>{
   const n=Object.keys(drafts).length;
   if(!n){toast('Não há rascunhos para descartar.');return;}
   if(confirm(`Descartar ${n} alteração(ões) que você ainda não salvou? O que já foi salvo pelo grupo não é afetado.`)){
-   drafts={};write(LS_DRAFT,drafts);fields.forEach(el=>applyToField(el.dataset.note));Object.keys(pendingRemote).forEach(g=>delete pendingRemote[g]);computeWACC();renderAll();
+   drafts={};persistDrafts();fields.forEach(el=>applyToField(el.dataset.note));Object.keys(pendingRemote).forEach(g=>delete pendingRemote[g]);computeWACC();renderAll();
   }
  };
  $('btnExport').onclick=()=>{
@@ -535,36 +592,10 @@ const Sync=(()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='analise_'+EMPRESA+'.json';a.click();
  };
  const au=$('autor');
- if(au){au.value=read(LS_AUTOR,'')||'';au.addEventListener('change',()=>{write(LS_AUTOR,au.value.trim());if(channel)channel.track({autor:au.value.trim()||'anônimo'});});}
+ if(au){au.value=read(LS_AUTOR,'')||'';au.addEventListener('change',()=>write(LS_AUTOR,au.value.trim()));}
 
  /* ---------- início ---------- */
  fields.forEach(el=>applyToField(el.dataset.note)); computeWACC(); renderAll();
-
- async function start(){
-  if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!window.supabase){setSync('local','Modo local (sem banco)');return;}
-  db=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:false}});
-  await loadAll();
-  if(!online) return;
-  setSync('ok','Sincronizado');
-  let subs=0;
-  channel=db.channel(`monitoria:${EMPRESA}:${TURMA}`,{config:{presence:{key:Math.random().toString(36).slice(2)}}})
-   .on('postgres_changes',{event:'*',schema:'public',table:TABLE,filter:`empresa=eq.${EMPRESA}`},p=>{
-     const r=p.new; if(!r||r.turma!==TURMA) return;
-     const g=ingest(r,true); write(LS_DRAFT,drafts); write(LS_CACHE,cache);
-     if(g){renderStatus(g); if(!pendingRemote[g]) toast(`${esc(r.autor||'Um colega')} atualizou um campo`);}
-   })
-   .on('presence',{event:'sync'},()=>{
-     const n=Object.keys(channel.presenceState()).length;
-     setSync('ok',n>1?`Sincronizado · ${n} online`:'Sincronizado');
-   })
-   .subscribe(st=>{
-     if(st==='SUBSCRIBED'){setSync('ok','Sincronizado');channel.track({autor:autor()||'anônimo'});if(subs++)loadAll();}
-     else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){setSync('warn','Reconectando…');}
-   });
-  // ao voltar para a aba, busca de novo (cobre eventos perdidos com o notebook suspenso)
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll();});
-  window.addEventListener('online',loadAll);
- }
- start();
+ loadAll().then(schedule);
  return {saveGroup,loadAll,turma:TURMA};
 })();

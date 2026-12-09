@@ -4,9 +4,9 @@ Os 7 formulários de análise de empresas do professor
 (`racionalidadefinanceiraempresa1..7.netlify.app`) agora têm:
 
 - **Uma página de entrada** (`/`) com um card para cada empresa.
-- **Respostas salvas num banco (Supabase)** e **compartilhadas em tempo real**: quando
-  alguém clica em **Salvar** num campo, todos os colegas com a página aberta recebem
-  o texto na hora, sem recarregar.
+- **Respostas salvas num banco** (o mesmo Upstash Redis do app de inglês, com chaves `mon:`)
+  e **compartilhadas automaticamente**: quando alguém clica em **Salvar** num campo, os colegas
+  com a página aberta recebem o texto em poucos segundos, sem recarregar.
 - **Pergunta em cima, resposta embaixo.** O enunciado que antes ficava escondido no
   placeholder virou o título do bloco, com as perguntas listadas uma por linha.
 - **A identidade visual do Insper**: vermelho Insper, topo branco e preto.
@@ -32,13 +32,13 @@ Os endereços curtos `/empresa1` a `/empresa7` também funcionam (redirecionam).
 |---|---|
 | Aluno digita | O texto fica como **rascunho** só no navegador dele, e o botão Salvar fica vermelho. |
 | Aluno clica **Salvar** (ou Ctrl+Enter) | O bloco é gravado no banco. Todos veem "Salvo ✓ por Ana às 14:32". |
-| Colega está com a página aberta | Recebe o texto em tempo real, e o bloco pisca em verde. |
+| Colega está com a página aberta | Recebe o texto em ~5 a 10 segundos, sem recarregar, e o bloco pisca em verde. |
 | Colega estava editando o mesmo campo | O texto dele **não é apagado**. Aparece "⚠ Ana salvou outra versão", com o botão "Carregar versão do colega". |
 | Duas pessoas salvam o mesmo campo | A segunda recebe uma confirmação antes de sobrescrever. Toda versão salva também vai para a tabela de histórico. |
 | Sem internet ou banco fora do ar | O rascunho continua no navegador e a pessoa pode tentar salvar de novo. |
-| Sem Supabase configurado | O site funciona como o original: salva só no navegador (aparece "Modo local"). |
+| Sem banco configurado | O site funciona como o original: salva só no navegador (aparece "Modo local"). |
 
-No topo da página aparecem o estado da conexão ("Sincronizado · 3 online") e o campo
+No topo da página aparecem o estado da conexão ("Sincronizado") e o campo
 **Seu nome**, que identifica quem salvou cada resposta.
 
 **Turmas (opcional).** Para separar as respostas de duas turmas que analisam a mesma
@@ -50,47 +50,57 @@ respostas vão para a turma `principal`.
 
 ## Configuração (uma vez só)
 
-### 1. Supabase: criar as tabelas
+O banco é o **Upstash Redis do app de inglês** (Opção A do
+[guia do banco compartilhado](docs/banco-de-dados-compartilhado.md)). Não existe tabela a
+criar: a Monitoria só grava chaves que começam com `mon:`. O app de inglês só lê e escreve
+`br:progress` e `br:progress:at`, então os dois não se encostam.
 
-Dá para usar **o mesmo projeto Supabase de outro app**, como o app de inglês. O
-script só cria objetos novos com o prefixo `monitoria_` e não mexe em nada que já existe.
+O token do Upstash dá acesso total ao banco, por isso **ele fica só no servidor** (funções em
+`api/`), nunca no navegador. As funções só aceitam gravar nas 7 empresas, numa lista fixa de
+campos e com textos de até 20 mil caracteres, sempre em chaves `mon:`.
 
-1. Abra o projeto no Supabase e vá em **SQL Editor → New query**.
-2. Cole o conteúdo de [`supabase/schema.sql`](supabase/schema.sql) e clique em **Run**.
-3. Em **Project Settings → API** (ou **API Keys**), copie:
-   - a **Project URL**, no formato `https://xxxx.supabase.co`;
-   - a chave **anon public** ou **publishable** (`sb_publishable_…`).
-   ⚠️ **Nunca** use a chave `service_role` ou `secret`. O build recusa essas chaves.
+### Vercel
 
-O que o script cria:
+1. Pegue os **valores** das variáveis do app de inglês: projeto do app de inglês na Vercel →
+   **Settings → Environment Variables** → `STORAGE_KV_REST_API_URL` e `STORAGE_KV_REST_API_TOKEN`.
+   Também estão no console da Upstash, na aba REST API do banco.
+2. **Add New → Project**, importe este repositório. Escolha um **projeto novo**: não reaproveite o
+   do app de inglês. Framework Preset: **Other**. O `vercel.json` já faz o resto.
+3. Em **Settings → Environment Variables** do projeto novo, crie, com os valores do passo 1:
+   - `MONITORIA_KV_REST_API_URL`
+   - `MONITORIA_KV_REST_API_TOKEN`
 
-- `monitoria_respostas`: a resposta atual de cada campo;
-- `monitoria_respostas_historico`: todas as versões já salvas, para recuperar algo sobrescrito;
-- as regras de segurança (RLS): a chave pública só **lê, insere e atualiza** respostas
-  das 7 empresas, não apaga nada e não lê o histórico;
-- a publicação no Realtime.
-
-### 2. Vercel: publicar
-
-1. **Add New → Project**, importe este repositório do GitHub.
-2. Framework Preset: **Other**. O `vercel.json` já define o build (`node scripts/build-config.mjs`)
-   e a pasta publicada (`public`).
-3. Em **Settings → Environment Variables**, adicione:
-   - `SUPABASE_URL`: a Project URL;
-   - `SUPABASE_ANON_KEY`: a chave anon ou publishable;
-   - `MONITORIA_TURMA` (opcional): a turma padrão.
-
-   Os nomes `NEXT_PUBLIC_SUPABASE_URL`, `VITE_SUPABASE_URL` e equivalentes também
-   são aceitos, caso queira copiar as variáveis de outro projeto.
+   Use esses nomes próprios, e não os `STORAGE_*`, como pede o guia. **Não** desconecte, recrie
+   nem rotacione nada no projeto do app de inglês.
 4. Faça o deploy. Se a página da empresa mostrar **"Sincronizado"** no topo, está tudo certo.
 
-> Se alterar as variáveis depois, faça um **Redeploy**: o `config.js` é gerado no build.
+### Chaves gravadas no Redis
+
+| Chave | Tipo | Conteúdo |
+|---|---|---|
+| `mon:resp:<empresa>:<turma>` | hash | campo do formulário → JSON `{v: texto, a: autor, t: horário ISO}` |
+| `mon:hist:<empresa>:<turma>` | list | todas as versões salvas, as últimas 2000; JSON `{c, v, a, t}` |
+
+Para recuperar uma versão sobrescrita: console da Upstash → Data Browser → `mon:hist:totvs:principal`.
+
+### Consumo da cota grátis (dividida com o app de inglês)
+
+As páginas abertas buscam novidades a cada 5 s, ou a cada 20 s se a pessoa ficar 10 min parada,
+e param quando a aba está em segundo plano. A resposta fica **4 s em cache na CDN da Vercel**,
+então o banco recebe no máximo ~1 leitura a cada 4 s **por empresa**, não por aluno. Numa aula
+de 2 h com as 7 empresas abertas, isso dá no máximo ~13 mil comandos, mais ~3 por clique em
+Salvar. Confira o limite atual do plano no console da Upstash.
 
 ---
 
 ## Estrutura
 
 ```
+api/
+  respostas.js            GET/POST das respostas (o único lugar que fala com o banco)
+  resumo.js               progresso das empresas para a página de entrada
+  _lib/kv.js              acesso ao Upstash: função k() monta TODAS as chaves (sempre mon:)
+  _lib/regras.js          empresas, campos e limites aceitos
 public/
   index.html              página de entrada
   empresas/*.html         uma página por empresa (dados do professor, intactos)
@@ -100,9 +110,10 @@ public/
   assets/empresas.js      lista de empresas da página de entrada (gerada)
 originais/                HTML original do professor, como estava no Netlify
 scripts/importar.py       gera public/empresas/*.html a partir de originais/
-scripts/build-config.mjs  gera public/config.js com as variáveis da Vercel
-supabase/schema.sql       tabelas, segurança e realtime
-tests/                    teste ponta a ponta com Supabase simulado
+scripts/dev.mjs           servidor local (páginas + api/), com banco simulado ou real
+scripts/fake-upstash.mjs  Upstash simulado em memória (desenvolvimento e testes)
+tests/e2e.cjs             teste ponta a ponta, inclui a não-regressão do app de inglês
+docs/                     guia do banco compartilhado com o app de inglês
 ```
 
 ### Quando o professor atualizar uma empresa
@@ -112,18 +123,19 @@ tests/                    teste ponta a ponta com Supabase simulado
 3. Faça commit e push. A Vercel publica sozinha.
 
 Para incluir uma 8ª empresa, adicione a entrada em `SLUGS` no `scripts/importar.py` e a
-chave dela (`meta.key`) na lista de empresas permitidas do `supabase/schema.sql`.
+chave dela (`meta.key`) em `EMPRESAS`, no arquivo `api/_lib/regras.js`.
 
 ### Rodar localmente
 
 ```bash
 python3 scripts/importar.py
-SUPABASE_URL=... SUPABASE_ANON_KEY=... node scripts/build-config.mjs   # sem as variáveis, roda em modo local
-python3 -m http.server -d public 8080                                  # abra http://localhost:8080
-node tests/e2e.cjs                                                      # testes (precisa do Playwright)
+node scripts/dev.mjs          # http://localhost:8080 com banco SIMULADO em memória
+node tests/e2e.cjs            # testes (precisa do Playwright)
 ```
 
-### Consultas úteis para o professor
+Para testar contra o banco real, use o prefixo `mon:test:` (regra 5 do guia). Preencha
+`.env.local` a partir do `.env.example` e rode:
 
-Estão no final do [`supabase/schema.sql`](supabase/schema.sql): ver as respostas de uma
-empresa, recuperar uma versão antiga e zerar uma turma.
+```bash
+set -a; . ./.env.local; set +a; node scripts/dev.mjs
+```

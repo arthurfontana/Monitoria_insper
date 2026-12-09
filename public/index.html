@@ -76,14 +76,11 @@
 <div class="foot-page">Insper · Ciclo da Racionalidade Financeira — material do professor, adaptado para preenchimento colaborativo.</div>
 
 <script src="assets/empresas.js"></script>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const qs=new URLSearchParams(location.search);
- const CFG=window.MONITORIA_CONFIG||{};
- const turma=(qs.get('turma')||CFG.turma||'').trim();
+ const turma=(qs.get('turma')||'').trim().toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,40);
  const suffix=turma?('?turma='+encodeURIComponent(turma)):'';
  const grid=document.getElementById('grid');
  grid.innerHTML=(window.EMPRESAS||[]).map(e=>`
@@ -97,16 +94,10 @@
 
  // progresso de cada grupo (quantas respostas já foram salvas e quando)
  async function progress(){
-  if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!window.supabase) return;
   try{
-   const db=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:false}});
-   const {data,error}=await db.from('monitoria_respostas').select('empresa,campo,valor,updated_at').eq('turma',turma||'principal');
-   if(error) throw error;
-   const agg={};
-   data.forEach(r=>{
-    if(!r.valor||!r.valor.trim()||/^wacc_|^m8_r\d_/.test(r.campo)) return; // conta só respostas de texto
-    const a=agg[r.empresa]||(agg[r.empresa]={n:0,t:''}); a.n++; if(r.updated_at>a.t)a.t=r.updated_at;
-   });
+   const r=await fetch('/api/resumo?turma='+encodeURIComponent(turma||'principal'));
+   if(!r.ok) return; // sem banco configurado: os cards só não mostram o progresso
+   const agg=await r.json();
    document.querySelectorAll('[data-prog]').forEach(el=>{
     const a=agg[el.dataset.prog];
     el.textContent=a?`${a.n} resposta${a.n>1?'s':''} salva${a.n>1?'s':''} · últ. ${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'Nenhuma resposta ainda';

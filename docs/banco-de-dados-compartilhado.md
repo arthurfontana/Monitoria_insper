@@ -197,7 +197,14 @@ Nenhuma chave `br:*` deve ter sido criada, alterada ou removida pela Monitoria.
 
 | Chave | Tipo | Descrição | Criada em |
 |---|---|---|---|
-| _(nenhuma ainda)_ | | | |
+| `mon:resp:<empresa>:<turma>` | hash | campo do formulário (`m1`, `m8_tese`, `wacc_beta`…) → JSON `{v, a, t}` (texto, autor, horário ISO) | 09/12/2026 |
+| `mon:hist:<empresa>:<turma>` | list | histórico de versões salvas (LPUSH + LTRIM 0 1999), JSON `{c, v, a, t}` | 09/12/2026 |
+| `mon:test:…` | — | mesmas chaves acima quando `MONITORIA_NAMESPACE=test` (desenvolvimento) | 09/12/2026 |
+
+Implementação: `api/_lib/kv.js` (função `k()`, única que monta chaves; recusa comandos fora de
+`HGETALL, HMGET, HSET, LPUSH, LTRIM` e chaves fora de `mon:`). `<empresa>` ∈ {totvs, via_varejo,
+ambev, klabin, ultra, alpargatas, magalu}; `<turma>` = `[a-z0-9_-]{1,40}`, padrão `principal`.
+Não-regressão coberta por `tests/e2e.cjs` (`br:progress`/`br:progress:at` intactos).
 
 ## 9. O que pode dar errado (e como evitar)
 

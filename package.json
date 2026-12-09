@@ -1,0 +1,10 @@
+{
+  "name": "monitoria-insper",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node tests/e2e.cjs"
+  }
+}
