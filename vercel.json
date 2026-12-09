@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/build-config.mjs",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/empresa1", "destination": "/empresas/totvs.html" },
+    { "source": "/empresa2", "destination": "/empresas/casas-bahia.html" },
+    { "source": "/empresa3", "destination": "/empresas/ambev.html" },
+    { "source": "/empresa4", "destination": "/empresas/klabin.html" },
+    { "source": "/empresa5", "destination": "/empresas/ultrapar.html" },
+    { "source": "/empresa6", "destination": "/empresas/alpargatas.html" },
+    { "source": "/empresa7", "destination": "/empresas/magalu.html" }
+  ],
+  "headers": [
+    { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }] }
+  ]
+}

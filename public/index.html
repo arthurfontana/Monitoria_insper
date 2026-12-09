@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Racionalidade Financeira · Comitê de Investimento · Insper</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/empresa.css"/>
+<link rel="stylesheet" href="assets/insper.css"/>
+<style>
+ body{background:#fff}
+ .topbar{position:relative}
+ .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+ .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  border:56px solid var(--insper);opacity:.9}
+ .hero .in{max-width:1180px;margin:0 auto;padding:64px 24px 58px;position:relative;z-index:1}
+ .hero .k{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#ff8a8a}
+ .hero h1{font:600 clamp(30px,4.6vw,52px)/1.05 'IBM Plex Sans Condensed',sans-serif;margin:12px 0 14px;max-width:18ch}
+ .hero p{color:#d6d6d6;max-width:62ch;font-size:16.5px;margin:0}
+ .steps{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#e8e8e8}
+ .steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--insper);color:#fff;
+  font:600 12px 'IBM Plex Mono',monospace;margin-right:8px}
+ .list{max-width:1180px;margin:0 auto;padding:44px 24px 80px}
+ .list-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+ .list-h h2{font-size:24px}
+ .list-h .rule{flex:1;height:1px;background:var(--line)}
+ .list-h .note{font-size:13px;color:var(--ink3)}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+ .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:3px solid var(--insper);
+  border-radius:12px;padding:20px 20px 16px;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+ .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.09);text-decoration:none}
+ .card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .card .num{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ink3)}
+ .card .tk{font:600 12px 'IBM Plex Mono',monospace;color:var(--insper);letter-spacing:.04em}
+ .card h3{font-size:22px;margin:10px 0 2px;line-height:1.15}
+ .card .setor{font-size:13px;color:var(--ink2);margin-bottom:10px}
+ .card .desc{font-size:13.5px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 14px}
+ .card .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+ .card .prog{font:500 12px 'IBM Plex Sans',sans-serif;color:var(--ink3)}
+ .card .go{margin-left:auto;font:600 13px 'IBM Plex Sans',sans-serif;color:var(--insper)}
+ .foot-page{border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;text-align:center;padding:22px}
+ @media (max-width:520px){.grid{grid-template-columns:1fr}.hero:after{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brandmark" href="./">
+  <span class="logo">Insper</span>
+  <span class="bm-txt">
+   <span class="k">Comitê de Investimento</span>
+   <span class="t">Ciclo da Racionalidade Financeira · M1–M8</span>
+  </span>
+ </a>
+</header>
+
+<section class="hero">
+ <div class="in">
+  <div class="k">Monitoria · Racionalidade Financeira</div>
+  <h1>Análise de empresas em grupo</h1>
+  <p>Escolha a empresa do seu grupo. As respostas ficam salvas no banco e aparecem na hora para todos os colegas que estiverem com a mesma página aberta.</p>
+  <div class="steps">
+   <span><b>1</b>Abra a empresa do grupo</span>
+   <span><b>2</b>Informe seu nome no topo</span>
+   <span><b>3</b>Responda e clique em <u>Salvar</u> em cada pergunta</span>
+  </div>
+ </div>
+</section>
+
+<section class="list">
+ <div class="list-h"><h2>Empresas</h2><span class="rule"></span><span class="note" id="syncNote"></span></div>
+ <div class="grid" id="grid"></div>
+</section>
+<div class="foot-page">Insper · Ciclo da Racionalidade Financeira — material do professor, adaptado para preenchimento colaborativo.</div>
+
+<script src="assets/empresas.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const qs=new URLSearchParams(location.search);
+ const CFG=window.MONITORIA_CONFIG||{};
+ const turma=(qs.get('turma')||CFG.turma||'').trim();
+ const suffix=turma?('?turma='+encodeURIComponent(turma)):'';
+ const grid=document.getElementById('grid');
+ grid.innerHTML=(window.EMPRESAS||[]).map(e=>`
+  <a class="card" href="empresas/${e.slug}.html${suffix}" data-key="${esc(e.key)}">
+   <div class="top"><span class="num">EMPRESA ${String(e.n).padStart(2,'0')}</span><span class="tk">${esc(e.ticker)}</span></div>
+   <h3>${esc(e.name)}</h3>
+   <div class="setor">${esc(e.setor)} · dados ${esc(e.anos)}</div>
+   <p class="desc">${esc(e.descricao)}</p>
+   <div class="foot"><span class="prog" data-prog="${esc(e.key)}"></span><span class="go">Abrir análise →</span></div>
+  </a>`).join('');
+
+ // progresso de cada grupo (quantas respostas já foram salvas e quando)
+ async function progress(){
+  if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!window.supabase) return;
+  try{
+   const db=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:false}});
+   const {data,error}=await db.from('monitoria_respostas').select('empresa,campo,valor,updated_at').eq('turma',turma||'principal');
+   if(error) throw error;
+   const agg={};
+   data.forEach(r=>{
+    if(!r.valor||!r.valor.trim()||/^wacc_|^m8_r\d_/.test(r.campo)) return; // conta só respostas de texto
+    const a=agg[r.empresa]||(agg[r.empresa]={n:0,t:''}); a.n++; if(r.updated_at>a.t)a.t=r.updated_at;
+   });
+   document.querySelectorAll('[data-prog]').forEach(el=>{
+    const a=agg[el.dataset.prog];
+    el.textContent=a?`${a.n} resposta${a.n>1?'s':''} salva${a.n>1?'s':''} · últ. ${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'Nenhuma resposta ainda';
+   });
+  }catch(e){console.warn('[monitoria] progresso indisponível',e);}
+ }
+ progress();
+})();
+</script>
+</body>
+</html>
