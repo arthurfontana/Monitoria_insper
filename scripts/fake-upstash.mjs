@@ -2,7 +2,8 @@
 // Implementa apenas os comandos que a Monitoria usa e registra tudo o que foi enviado.
 import http from 'node:http';
 
-export function startFakeUpstash({ token = 'dev-token', seed = {} } = {}) {
+export function startFakeUpstash({ token = 'dev-token', roToken = 'dev-ro-token', seed = {} } = {}) {
+  const LEITURA = new Set(['HGETALL', 'HMGET', 'HLEN']);
   const db = new Map(Object.entries(seed).map(([key, v]) => [key, structuredClone(v)]));
   const log = [];
   const run = (c) => {
@@ -24,9 +25,14 @@ export function startFakeUpstash({ token = 'dev-token', seed = {} } = {}) {
     req.on('data', (d) => { body += d; });
     req.on('end', () => {
       res.setHeader('content-type', 'application/json');
-      if (req.headers.authorization !== `Bearer ${token}`) { res.statusCode = 401; return res.end('{"error":"Unauthorized"}'); }
+      const auth = req.headers.authorization;
+      if (auth !== `Bearer ${token}` && auth !== `Bearer ${roToken}`) { res.statusCode = 401; return res.end('{"error":"Unauthorized"}'); }
       try {
         const cmds = JSON.parse(body);
+        const lista = req.url.startsWith('/multi-exec') ? cmds : [cmds];
+        if (auth === `Bearer ${roToken}` && lista.some((c) => !LEITURA.has(String(c[0]).toUpperCase()))) {
+          res.statusCode = 403; return res.end('{"error":"NOPERM token somente leitura"}');
+        }
         if (req.url.startsWith('/multi-exec')) {
           const out = cmds.map((c) => { try { return { result: run(c) }; } catch (e) { return { error: e.message }; } });
           return res.end(JSON.stringify(out));
@@ -36,6 +42,6 @@ export function startFakeUpstash({ token = 'dev-token', seed = {} } = {}) {
     });
   });
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok({
-    url: `http://127.0.0.1:${server.address().port}`, token, db, log, close: () => server.close(),
+    url: `http://127.0.0.1:${server.address().port}`, token, roToken, db, log, close: () => server.close(),
   })));
 }

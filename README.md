@@ -59,20 +59,34 @@ O token do Upstash dá acesso total ao banco, por isso **ele fica só no servido
 `api/`), nunca no navegador. As funções só aceitam gravar nas 7 empresas, numa lista fixa de
 campos e com textos de até 20 mil caracteres, sempre em chaves `mon:`.
 
-### Vercel
+### Vercel (sem copiar nenhuma chave)
 
-1. Pegue os **valores** das variáveis do app de inglês: projeto do app de inglês na Vercel →
-   **Settings → Environment Variables** → `STORAGE_KV_REST_API_URL` e `STORAGE_KV_REST_API_TOKEN`.
-   Também estão no console da Upstash, na aba REST API do banco.
-2. **Add New → Project**, importe este repositório. Escolha um **projeto novo**: não reaproveite o
+O banco já está ligado à Vercel pela integração **Upstash for Redis** do app de inglês. Basta
+conectar **o mesmo banco** ao projeto da Monitoria: a Vercel cria as variáveis sozinha, e
+ninguém precisa ver nem colar token.
+
+1. **Add New → Project**, importe este repositório. Escolha um **projeto novo**: não reaproveite o
    do app de inglês. Framework Preset: **Other**. O `vercel.json` já faz o resto.
-3. Em **Settings → Environment Variables** do projeto novo, crie, com os valores do passo 1:
-   - `MONITORIA_KV_REST_API_URL`
-   - `MONITORIA_KV_REST_API_TOKEN`
+2. Na Vercel, abra **Storage**, no menu do time. Clique no banco Upstash que o app de inglês usa,
+   depois em **Connect Project**, e escolha o projeto da Monitoria.
+   - Ambientes: Production e Preview, mais Development se quiser.
+   - **Prefixo das variáveis** (*Custom Prefix*): use **`MONITORIA`**, como recomenda o guia. Outro
+     prefixo também funciona: o código aceita `MONITORIA_*`, `STORAGE_*`, `KV_*` e `UPSTASH_REDIS_REST_*`.
+3. Faça o **Redeploy** do projeto da Monitoria. Se a página da empresa mostrar **"Sincronizado"**
+   no topo, está tudo certo.
 
-   Use esses nomes próprios, e não os `STORAGE_*`, como pede o guia. **Não** desconecte, recrie
-   nem rotacione nada no projeto do app de inglês.
-4. Faça o deploy. Se a página da empresa mostrar **"Sincronizado"** no topo, está tudo certo.
+⚠️ Conectar a um projeto novo **não altera** o projeto do app de inglês. **Não** clique em
+*Disconnect*, *Delete* ou *Rotate* nesse banco, nem no projeto do app de inglês: isso apaga ou
+quebra o progresso de inglês.
+
+O código usa estas variáveis, todas criadas pela integração:
+
+| Variável | Uso |
+|---|---|
+| `MONITORIA_KV_REST_API_URL` | endereço do banco (obrigatória) |
+| `MONITORIA_KV_REST_API_TOKEN` | gravações (obrigatória) |
+| `MONITORIA_KV_REST_API_READ_ONLY_TOKEN` | consultas, se existir: quem só lê não consegue escrever |
+| `MONITORIA_KEY_PREFIX` | opcional, criada à mão: `mon:test:` em testes; vazio = `mon:` |
 
 ### Chaves gravadas no Redis
 
@@ -133,8 +147,9 @@ node scripts/dev.mjs          # http://localhost:8080 com banco SIMULADO em mem�
 node tests/e2e.cjs            # testes (precisa do Playwright)
 ```
 
-Para testar contra o banco real, use o prefixo `mon:test:` (regra 5 do guia). Preencha
-`.env.local` a partir do `.env.example` e rode:
+Para testar contra o banco real, use o prefixo `mon:test:` (regra 5 do guia). Com a
+[Vercel CLI](https://vercel.com/docs/cli), `vercel env pull .env.local` baixa as variáveis do
+projeto sem você precisar vê-las. Depois acrescente `MONITORIA_KEY_PREFIX=mon:test:` e rode:
 
 ```bash
 set -a; . ./.env.local; set +a; node scripts/dev.mjs

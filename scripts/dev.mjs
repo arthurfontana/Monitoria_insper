@@ -1,6 +1,6 @@
 // Servidor local: arquivos de public/ + funções de api/ (como na Vercel).
 //   node scripts/dev.mjs                → usa um Upstash simulado em memória
-//   MONITORIA_KV_REST_API_URL=... MONITORIA_KV_REST_API_TOKEN=... MONITORIA_NAMESPACE=test node scripts/dev.mjs
+//   MONITORIA_KV_REST_API_URL=... MONITORIA_KV_REST_API_TOKEN=... MONITORIA_KEY_PREFIX=mon:test: node scripts/dev.mjs
 //                                       → usa o banco real, com chaves mon:test:* (regra 5 do guia)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -12,12 +12,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
-export async function startDev({ port = 0, fake = !process.env.MONITORIA_KV_REST_API_URL, seed } = {}) {
+export async function startDev({ port = 0, fake = !(process.env.MONITORIA_KV_REST_API_URL || process.env.STORAGE_KV_REST_API_URL || process.env.KV_REST_API_URL), seed } = {}) {
   let upstash = null;
   if (fake) {
     upstash = await startFakeUpstash({ seed });
     process.env.MONITORIA_KV_REST_API_URL = upstash.url;
     process.env.MONITORIA_KV_REST_API_TOKEN = upstash.token;
+    process.env.MONITORIA_KV_REST_API_READ_ONLY_TOKEN = upstash.roToken;
   }
   const handlers = {
     '/api/respostas': (await import(pathToFileURL(path.join(ROOT, 'api/respostas.js')))).default,

@@ -407,10 +407,10 @@ const Sync=(()=>{
  let lastDrafts={...drafts};
  // grava só o que ESTA aba mudou (outra aba da mesma pessoa pode ter rascunhos próprios)
  function persistDrafts(){
+  const mudou=[...new Set([...Object.keys(drafts),...Object.keys(lastDrafts)])].filter(k=>drafts[k]!==lastDrafts[k]);
+  if(!mudou.length) return;
   const cur=read(LS_DRAFT,{});
-  new Set([...Object.keys(drafts),...Object.keys(lastDrafts)]).forEach(k=>{
-   if(drafts[k]!==lastDrafts[k]){if(k in drafts)cur[k]=drafts[k];else delete cur[k];}
-  });
+  mudou.forEach(k=>{if(k in drafts)cur[k]=drafts[k];else delete cur[k];});
   write(LS_DRAFT,cur);lastDrafts={...drafts};
  }
  let remote={};            // campo -> {valor, autor, updated_at}

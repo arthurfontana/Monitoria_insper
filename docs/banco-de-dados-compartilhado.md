@@ -75,7 +75,15 @@ As chamadas são `POST` com `Authorization: Bearer <token>` e corpo JSON com o c
 Outras variáveis (senha de acesso, chave de assinatura de sessão, chaves de IA etc.) dependem do que a Monitoria
 for ter; a sessão que a construir deve acrescentá-las **neste quadro**, só com o nome e a finalidade.
 
-**Onde conseguir os valores (qualquer um dos dois caminhos):**
+**Caminho recomendado: sem copiar valores (implementado em 09/12/2026).** Vercel → Storage → o banco
+Upstash do app de inglês → **Connect Project** → projeto da Monitoria, com *Custom Prefix* `MONITORIA`.
+A Vercel cria `MONITORIA_KV_REST_API_URL`, `MONITORIA_KV_REST_API_TOKEN` e
+`MONITORIA_KV_REST_API_READ_ONLY_TOKEN` no projeto da Monitoria. Isso não mexe na conexão do app de
+inglês (regra 6). O código (`api/_lib/kv.js`) também aceita `STORAGE_*`, `KV_*` e `UPSTASH_REDIS_REST_*`,
+caso o prefixo escolhido seja outro, e usa o token somente leitura nas consultas quando ele existir.
+`MONITORIA_KEY_PREFIX` é aceita (`mon:` padrão, `mon:test:` em teste).
+
+**Onde conseguir os valores, se precisar copiá-los à mão (qualquer um dos dois caminhos):**
 
 1. **Vercel** → projeto do app de inglês (`business-result-app`) → Settings → Environment Variables → ícone do olho
    ao lado de `STORAGE_KV_REST_API_URL` e `STORAGE_KV_REST_API_TOKEN`; ou
