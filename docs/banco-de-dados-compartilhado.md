@@ -56,7 +56,14 @@ As chamadas são `POST` com `Authorization: Bearer <token>` e corpo JSON com o c
 > Upstash (console.upstash.com → o banco → aba REST API), e coloque só em `.env.local` (ignorado pelo git) e nas
 > variáveis de ambiente do projeto novo na Vercel.
 
-## 4. Duas formas de compartilhar (escolha e registre a decisão)
+## DECISÃO TOMADA (09/12/2026): Opção A
+
+O usuário escolheu a **Opção A**: mesmo banco Upstash do app de inglês, com prefixo **`mon:`** em todas as chaves.
+**Não perguntar de novo.** As regras invioláveis da seção 5 valem integralmente.
+
+---
+
+## 4. Duas formas de compartilhar (decisão: Opção A)
 
 ### Opção A — Mesmo banco, prefixo próprio (o que foi pedido)
 
@@ -162,8 +169,7 @@ inglês, para que os dois projetos não se confundam. Os **valores** são os mes
 
 ## 7. Passo a passo para a sessão que vai construir a Monitoria
 
-1. Ler este arquivo inteiro. Perguntar ao usuário se vale a **Opção A** ou **B** (seção 4) antes de gravar
-   qualquer coisa.
+1. Ler este arquivo inteiro. A decisão já foi tomada: **Opção A** (seção 4). Não precisa perguntar.
 2. Criar o projeto da Monitoria **neste repositório**, independente do `business-result-app`
    (framework livre; o app de inglês é Next.js 16 + React 19 + TypeScript, mas não há obrigação de igualar).
 3. Criar `src/lib/keys.ts` (ou equivalente) com a função `k()` e **todas** as chaves.
