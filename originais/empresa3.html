@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=394d7e4b-0fbf-44f5-a20e-2ba954941a84
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ambev S.A. · Racionalidade Financeira M1–M8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#0f1a24; --ink2:#46566a; --ink3:#7f8fa1;
+ --paper:#e9edf0; --surface:#ffffff; --surface2:#f5f8fa;
+ --line:#dbe2e8; --line2:#c6d0d8;
+ --teal:#0f6d5c; --teal-d:#0a4a3f; --teal-l:#e4f0ec;
+ --pos:#137a54; --neg:#b04327; --warn:#8f6612; --neu:#5b6b7c;
+ --gold:#8a6d2f;
+ --shadow:0 1px 2px rgba(15,26,36,.05),0 8px 28px rgba(15,26,36,.06);
+ --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+ font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.cond{font-family:'IBM Plex Sans Condensed',sans-serif}
+h1,h2,h3{margin:0;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--teal);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;
+ display:flex;align-items:center;gap:18px;padding:11px 20px;border-bottom:1px solid #000}
+.brandmark{display:flex;flex-direction:column;line-height:1.15}
+.brandmark .k{font:600 11px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8fb8ae;text-transform:uppercase}
+.brandmark .t{font:600 14px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.01em}
+.topbar .co{margin-left:auto;text-align:right;display:flex;flex-direction:column;line-height:1.15}
+.topbar .co .n{font:600 15px 'IBM Plex Sans Condensed',sans-serif}
+.topbar .co .m{font:500 11px 'IBM Plex Mono',monospace;color:#a9c4bd;letter-spacing:.06em}
+.yrbadge{font:600 12px 'IBM Plex Mono',monospace;background:var(--teal);color:#fff;
+ padding:5px 9px;border-radius:6px;letter-spacing:.05em}
+.tb-actions{display:flex;gap:8px}
+.tb-actions button{background:transparent;color:#cfe3de;border:1px solid #2c4a43;
+ border-radius:7px;padding:6px 10px;font:500 12px 'IBM Plex Sans',sans-serif}
+.tb-actions button:hover{background:#14342e;color:#fff}
+
+/* ---------- layout ---------- */
+.wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto}
+/* spine */
+.spine{position:sticky;top:49px;align-self:start;height:calc(100vh - 49px);overflow:auto;
+ padding:22px 10px 40px 22px;border-right:1px solid var(--line)}
+.spine .lead{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--ink3);
+ text-transform:uppercase;margin:0 0 14px 6px}
+.rail{position:relative;padding-left:6px}
+.rail:before{content:"";position:absolute;left:15px;top:8px;bottom:14px;width:2px;background:var(--line2)}
+.railfill{position:absolute;left:15px;top:8px;width:2px;background:var(--teal);height:0;transition:height .35s ease}
+.station{position:relative;display:flex;gap:12px;align-items:flex-start;
+ padding:7px 8px 7px 0;border:0;background:none;text-align:left;width:100%;color:var(--ink2);border-radius:8px}
+.station:hover{background:var(--surface2)}
+.station .node{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--surface);
+ border:2px solid var(--line2);display:grid;place-items:center;margin-left:5px;z-index:1;
+ font:600 9px 'IBM Plex Mono',monospace;color:var(--ink3);transition:.25s}
+.station .lbl{display:flex;flex-direction:column;line-height:1.2;padding-top:1px}
+.station .lbl .mx{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--ink3)}
+.station .lbl .nm{font:600 13px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink2)}
+.station.active{background:var(--teal-l)}
+.station.active .node{background:var(--teal);border-color:var(--teal);color:#fff}
+.station.active .lbl .nm{color:var(--teal-d)}
+.station.active .lbl .mx{color:var(--teal)}
+.station.done .node{border-color:var(--teal)}
+
+/* main */
+main{padding:0 clamp(18px,3.4vw,46px) 120px}
+.section{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.section:last-child{border-bottom:0}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.eyebrow .mx{font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#fff;
+ background:var(--ink);padding:4px 9px;border-radius:6px}
+.eyebrow .tag{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.eyebrow .rule{flex:1;height:1px;background:var(--line)}
+.sec-title{font-size:clamp(23px,3vw,32px);line-height:1.1;color:var(--ink);max-width:22ch;margin-bottom:6px}
+.sec-sub{color:var(--ink2);max-width:64ch;margin:0 0 22px}
+
+/* question cards */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--teal);
+ border-radius:var(--r);padding:15px 17px;box-shadow:var(--shadow)}
+.qcard.exec{border-left-color:var(--gold)}
+.qcard .qk{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--teal);margin-bottom:5px}
+.qcard.exec .qk{color:var(--gold)}
+.qcard .qt{font-size:16px;color:var(--ink);font-weight:500;line-height:1.4}
+
+/* KPI grid */
+.panel-h{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px}
+.panel-h .h{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.panel-h .note{font-size:12px;color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+ padding:13px 14px 11px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi .lab{font-size:11.5px;color:var(--ink2);line-height:1.3;min-height:30px;display:flex;align-items:flex-start}
+.kpi .val{font:600 22px 'IBM Plex Mono',monospace;color:var(--ink);margin-top:4px;letter-spacing:-.02em}
+.kpi .row{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.chip{font:600 11px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:5px;background:var(--surface2);color:var(--neu);white-space:nowrap}
+.chip.up{background:#e4f2ea;color:var(--pos)} .chip.down{background:#f6e7e2;color:var(--neg)}
+.kpi .spark{position:absolute;right:8px;bottom:8px;width:66px;height:24px;opacity:.9}
+.kpi .fml{font:400 10px 'IBM Plex Mono',monospace;color:var(--ink3);margin-top:8px;line-height:1.3;
+ border-top:1px dashed var(--line);padding-top:6px}
+.kpi:hover .fml{color:var(--ink2)}
+.kpi .kdesc{font:400 11.5px 'IBM Plex Sans',sans-serif;color:var(--ink2);margin-top:7px;line-height:1.42;
+ border-top:1px solid var(--line);padding-top:7px}
+.waccbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:14px 0 6px;box-shadow:var(--sh)}
+.waccbox .wt{font:600 13px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink)}
+.waccbox .ws{font-size:12px;color:var(--ink3);margin:2px 0 12px;line-height:1.4}
+.waccbox .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.waccbox .wgrid label{display:flex;flex-direction:column;gap:5px;font:600 11px 'IBM Plex Mono',monospace;color:var(--ink2);letter-spacing:.02em}
+.waccbox .wgrid input{font:600 15px 'IBM Plex Sans',sans-serif;color:var(--teal);background:#f0e6cf55;border:1px solid var(--gold);
+ border-radius:7px;padding:8px 10px;width:100%}
+.waccbox .wgrid input:focus{outline:2px solid var(--teal);background:#fff}
+.waccbox .wout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.waccbox .wcell{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.waccbox .wcell .wk{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.waccbox .wcell .wv{font:600 18px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink)}
+.waccbox .wcell.hl{background:#0f6d5c0d;border-color:var(--teal)} .waccbox .wcell.hl .wv{color:var(--teal)}
+.waccbox .wcell.hl2{background:#0f6d5c;border-color:#0f6d5c} .waccbox .wcell.hl2 .wk{color:#bfe0d8} .waccbox .wcell.hl2 .wv{color:#fff}
+.waccbox .wnote{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+.waccbox .wnote b{color:var(--ink)}
+@media(max-width:640px){.waccbox .wgrid,.waccbox .wout{grid-template-columns:1fr 1fr}}
+.kgroup+.kgroup{margin-top:24px}
+.kgh{display:flex;align-items:baseline;gap:12px;margin:2px 0 3px}
+.kgt{font:600 13px 'IBM Plex Sans Condensed',sans-serif;color:var(--teal);letter-spacing:.03em;white-space:nowrap;text-transform:uppercase}
+.kgh .kgline{flex:1;height:1px;background:var(--line);transform:translateY(-2px)}
+.kgd{font-size:12.5px;color:var(--ink3);line-height:1.5;margin:0 0 11px;max-width:82ch}
+.val .u{font-size:.5em;font-weight:500;color:var(--ink3);margin-left:3px;letter-spacing:.02em}
+
+/* chart card */
+.chartcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+ padding:16px 18px;box-shadow:var(--shadow);margin-top:16px}
+.chartcard .ct{font:600 13px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink);margin-bottom:2px}
+.chartcard .cs{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .axis{fill:var(--ink3);font:500 10px 'IBM Plex Mono',monospace}
+svg .val{fill:var(--ink2);font:600 9.5px 'IBM Plex Mono',monospace}
+
+/* reading + dupont */
+.reading{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);
+ padding:13px 16px;margin-top:16px}
+.reading .rk{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.reading ul{margin:0;padding-left:18px} .reading li{margin:3px 0;color:var(--ink)}
+.reading li b{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.dupont{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dupont .f{flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-align:center}
+.dupont .f .fl{font-size:11px;color:var(--ink2)} .dupont .f .fv{font:600 19px 'IBM Plex Mono',monospace;margin-top:3px}
+.dupont .op{display:grid;place-items:center;font:600 18px 'IBM Plex Mono',monospace;color:var(--ink3)}
+.dupont .res{background:var(--teal-l);border-color:var(--teal)} .dupont .res .fv{color:var(--teal-d)}
+
+/* notes */
+.notes{margin-top:20px}
+.notes label{display:flex;align-items:center;gap:8px;font:600 11px 'IBM Plex Mono',monospace;
+ letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.notes label .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+textarea{width:100%;min-height:104px;resize:vertical;border:1px solid var(--line2);border-radius:var(--r);
+ padding:12px 14px;font:400 14px 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--surface);line-height:1.55}
+textarea::placeholder{color:var(--ink3)}
+textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.saved{font:500 11px 'IBM Plex Mono',monospace;color:var(--pos);opacity:0;transition:.3s;margin-left:auto}
+.saved.show{opacity:1}
+
+/* empresa */
+.emp-hero{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);
+ border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:20px}
+.emp-hero .tk{font:600 12px 'IBM Plex Mono',monospace;color:var(--teal);letter-spacing:.06em}
+.emp-hero h2{font-size:clamp(26px,3.4vw,38px);margin:6px 0 6px;color:var(--ink)}
+.emp-hero .desc{color:var(--ink2);max-width:70ch;font-size:15.5px}
+.emp-facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.emp-facts div{display:flex;flex-direction:column}
+.emp-facts .fl{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.emp-facts .fv{font:600 14px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.qa .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.qa .item .q{font:600 12.5px 'IBM Plex Sans Condensed',sans-serif;color:var(--teal-d);margin-bottom:5px;display:flex;gap:7px}
+.qa .item .q .i{font:600 10px 'IBM Plex Mono',monospace;color:var(--teal);flex:0 0 auto}
+.qa .item .a{font-size:13.5px;color:var(--ink);line-height:1.5}
+
+/* scorecard M8 */
+.scorecard{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:8px 0 8px}
+.sc{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:var(--r);padding:13px 15px;box-shadow:var(--shadow)}
+.sc .d{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px}
+.sc .line{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--line)}
+.sc .line:last-child{border-bottom:0}
+.sc .line .ml{font-size:12px;color:var(--ink2)} .sc .line .mv{font:600 13px 'IBM Plex Mono',monospace;color:var(--ink)}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.rec .rh{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.rec .rn{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 12px 'IBM Plex Mono',monospace}
+.rec .rt{font:600 13px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink)}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.chain .c{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.chain .c .ck{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.chain .c input{width:100%;border:0;background:transparent;font:400 12.5px 'IBM Plex Sans',sans-serif;color:var(--ink);border-bottom:1px solid var(--line2);padding:3px 0}
+.chain .c input:focus{outline:0;border-bottom-color:var(--teal)}
+.chain .arrow{display:none}
+
+.footer{color:var(--ink3);font-size:12px;padding:26px 0 0;line-height:1.6}
+.footer b{color:var(--ink2)}
+
+/* mobile nav */
+.mobnav{display:none}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr}
+ .spine{display:none}
+ .mobnav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:49px;z-index:30;
+  background:var(--paper);padding:10px 14px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+ .mobnav button{flex:0 0 auto;border:1px solid var(--line2);background:var(--surface);border-radius:20px;
+  padding:6px 13px;font:600 12px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink2)}
+ .mobnav button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+ .qgrid,.qa,.chain{grid-template-columns:1fr}
+ .chain .c .ck::before{content:"↓ ";color:var(--teal)}
+ main{padding-bottom:80px}
+ .topbar{flex-wrap:wrap}
+ .tb-actions{order:3;width:100%;justify-content:flex-end}
+}
+@media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}.emp-facts{gap:14px}}
+
+@media print{
+ .topbar,.spine,.mobnav,.tb-actions,.saved{display:none!important}
+ .wrap{grid-template-columns:1fr;max-width:none}
+ body{background:#fff;font-size:12px}
+ .section{page-break-inside:avoid;border-bottom:1px solid #ccc}
+ .kpi,.qcard,.chartcard,.sc,.rec,.emp-hero,.qa .item{box-shadow:none;break-inside:avoid}
+ textarea{border:1px solid #bbb}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brandmark">
+  <span class="k">Comitê de Investimento · Insper</span>
+  <span class="t">Ciclo da Racionalidade Financeira · M1–M8</span>
+ </div>
+ <div class="tb-actions">
+  <button id="btnPrint" title="Gerar PDF do memorando">Imprimir / PDF</button>
+  <button id="btnExport" title="Exportar as notas do grupo">Exportar análise</button>
+  <button id="btnClear" title="Limpar notas salvas neste navegador">Limpar</button>
+ </div>
+ <div class="co">
+  <span class="n" id="coName">—</span>
+  <span class="m" id="coMeta">—</span>
+ </div>
+ <span class="yrbadge" id="yrBadge">2024</span>
+</header>
+
+<nav class="mobnav" id="mobnav"></nav>
+
+<div class="wrap">
+ <aside class="spine">
+  <p class="lead">Percurso</p>
+  <div class="rail" id="rail"><div class="railfill" id="railfill"></div></div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div class="wrap"><div class="spine"></div><footer class="footer" id="footnote"></footer></div>
+
+<script>
+window.__APP__ = {"meta": {"key": "ambev", "name": "Ambev S.A.", "ticker": "ABEV3 (B3) · ABEV (NYSE)", "setor": "Bebidas — Consumo não-cíclico", "descricao": "Maior produtora de bebidas da América Latina e uma das maiores cervejarias do mundo, controlada pela AB InBev. Opera cervejas, refrigerantes e não-alcoólicos em ~14 países, com forte escala, portfólio de marcas líderes, distribuição capilar e plataformas digitais (BEES no B2B e Zé Delivery no D2C).", "facts": [["Controladora", "AB InBev"], ["Segmentos", "Brasil · CAC · LAS · Canadá"], ["Principais marcas", "Skol · Brahma · Antarctica · Corona · Budweiser · Stella · Spaten · Guaraná Antarctica"], ["Posição de caixa", "Caixa líquido (net cash)"], ["Ciclo de caixa", "Negativo"]], "empresa": [{"q": "O que a empresa vende?", "a": "Bebidas: cervejas (mainstream, premium e super-premium) e não-alcoólicos — refrigerantes, isotônicos, energéticos, chás e água. Também opera plataformas digitais: BEES (marketplace B2B para o varejo) e Zé Delivery (entrega ao consumidor)."}, {"q": "Para quem vende?", "a": "Majoritariamente B2B: bares, restaurantes, mercados, atacarejos e distribuidores, que revendem ao consumidor final. O BEES digitaliza esse relacionamento com o ponto de venda; o Zé Delivery alcança o consumidor diretamente."}, {"q": "Como ganha dinheiro?", "a": "Volume × preço/mix, alavancado por escala, marcas fortes e a maior rede de distribuição da categoria. A premiumização eleva o preço médio; a disciplina de custos (cultura ABI/orçamento base zero) protege a margem."}, {"q": "Principais produtos, serviços ou segmentos?", "a": "Geograficamente: Brasil (Cerveja + NAB não-alcoólicos), CAC (América Central e Caribe), LAS (América Latina Sul, incl. Argentina) e Canadá (Labatt). Brasil concentra a maior parte da receita e do resultado."}, {"q": "Principais drivers de receita?", "a": "Volume, preço, mix (premiumização), câmbio nas operações fora do Brasil e expansão de não-alcoólicos e do digital. Renda e emprego afetam a demanda; clima e sazonalidade afetam o volume."}, {"q": "Maiores componentes de custo?", "a": "Commodities e insumos, muitos dolarizados: alumínio (latas), cevada/malte, açúcar, milho, trigo e PET; além de energia, frete/logística e a elevada carga tributária sobre bebidas."}, {"q": "O negócio é intensivo em capital?", "a": "Moderado a alto: cervejarias, linhas de envase, frota e logística exigem capex relevante. Ainda assim, gera caixa forte e opera com necessidade de capital de giro negativa — os fornecedores financiam parte da operação."}, {"q": "Existe sazonalidade?", "a": "Sim. O consumo concentra-se no calor (4º e 1º trimestres no Brasil), com picos em fim de ano e Carnaval, além de grandes eventos esportivos. O 2º trimestre costuma ser o mais fraco."}, {"q": "Exposição a juros, câmbio, commodities ou inflação?", "a": "Alta a câmbio (operações internacionais e insumos em dólar) e a commodities (alumínio, cevada, açúcar, trigo, PET). Inflação pressiona custos e o poder de compra. Exposição a juros é baixa — a companhia opera com caixa líquido."}, {"q": "Principais concorrentes?", "a": "Heineken (em forte avanço de share no Brasil), Grupo Petrópolis (Itaipava, em reestruturação), Coca-Cola/FEMSA e Grupo Coca-Cola no não-alcoólico, além de cervejarias artesanais regionais."}, {"q": "Qual parece ser a vantagem competitiva?", "a": "Escala, portfólio de marcas líderes, distribuição capilar difícil de replicar, plataformas digitais (BEES/Zé Delivery) e uma cultura de gestão de custos e execução. O controle da AB InBev traz acesso global a marcas e práticas."}, {"q": "Em que estágio de maturidade está o negócio?", "a": "Maduro no core (cerveja Brasil), com avenidas de crescimento em premiumização, não-alcoólicos e digital. Margens historicamente altas, mas em compressão ao longo da última década — um ponto central de discussão da tese."}], "nota2025": "<b>Coluna 2025 — metodologia e reconciliação.</b> Os dados de 2025 foram calculados a partir da planilha oficial da central de resultados da Ambev (Demonstrações consolidadas, exercício encerrado em 31/12/2025), reproduzindo as definições do gabarito 2014–2024. A metodologia foi validada célula a célula contra 2024: <b>40 indicadores reproduzem o gabarito com diferença &lt;1%</b> (receita, todas as margens, LPA, EBITDA/NOPAT, FCFF/FCFE, PMR/PME/PMP, estrutura de capital, alavancagem, liquidez, P/L, P/VP, alíquota efetiva etc.); os demais usam médias de saldos (2024–2025) sobre as mesmas fórmulas. <br><br><b>Premissas explícitas (ajustáveis):</b> (1) <b>Família EBITDA/EBIT</b> — o gabarito usa uma base de EBITDA ajustado ~6% inferior ao “EBITDA ajustado” reportado pela Ambev; para preservar a continuidade da série, o EBIT/EBITDA de 2025 foi projetado na mesma base do gabarito (proporcional ao lucro operacional ajustado oficial), o que reproduz a variação orgânica real (margem EBITDA 30,3%→31,2%). (2) <b>Mercado</b> — cotação de referência ABEV3 em 30/12/2025 = <b>R$ 13,75</b> (≈15,76 bi de ações ON); afeta market cap, EV e múltiplos e pode ser refinada. (3) <b>Kd após IR</b> usa alíquota nominal de 34%, como no gabarito. (4) <b>EV/dívida líquida</b> — usa-se a dívida líquida consistente com a seção de alavancagem (o EV do gabarito 2024 adota um caixa ligeiramente distinto). (5) <b>Payout 2025</b> baseia-se nos proventos declarados com data-com de 18/12/2025 (R$ 0,7302/ação). <br><br><b>Não recalculados para 2025 (marcados com o ano de referência):</b> NIG e NIG/Receita (a separação operacional/financeira do gabarito não é reproduzível a partir da fonte pública), Capex/ΔReceita (receita reportada recuou em 2025 — razão sem significado) e PCLD/Clientes (sem dado na fonte). Fonte: Ambev, Resultados 2025; cotação e nº de ações: B3/Status Invest."}, "data": {"years": [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "ind": {"receita": {"label": "Receita Líquida", "kind": "money", "formula": "", "v": {"2024": 89452.69999999998, "2023": 79736.856, "2022": 79708.85800000002, "2021": 72854.4, "2020": 58379.00000000001, "2019": 52005.119999999995, "2018": 50231.336, "2017": 47899.27599999999, "2016": 45602.561, "2015": 46720.140999999996, "2014": 38079.786, "2025": 88242.5}, "desc": "Total vendido no período, líquido de impostos e devoluções. É a primeira linha da DRE e o ponto de partida de toda a análise de resultado."}, "cresc_rec": {"label": "Crescimento da Receita", "kind": "pct", "formula": "", "v": {"2024": 0.12184884741379798, "2023": 0.00035125330737995064, "2022": 0.09408433807704175, "2021": 0.24795560047277254, "2020": 0.12256254768761243, "2019": 0.035312299875917885, "2018": 0.048686748417658965, "2017": 0.05036372847568771, "2016": -0.023920732602240924, "2015": 0.2269013539099194, "2014": 0.08554034742104455, "2025": -0.013529}, "desc": "Variação % da receita líquida ante o ano anterior. Para saber a origem, compare com o Volume (mi hl) e a Receita por hl: receita ≈ efeito volume + efeito preço/mix."}, "mg_bruta": {"label": "Margem Bruta", "kind": "pct", "formula": "Lucro Bruto / Receita Líquida", "v": {"2024": 0.5124238843545248, "2023": 0.5072345089703563, "2022": 0.49287858320589684, "2021": 0.5105347103263496, "2020": 0.5363726682539954, "2019": 0.5831533702835413, "2018": 0.6167845704920132, "2017": 0.6233366867591067, "2016": 0.6342771187784827, "2015": 0.6562210717643168, "2014": 0.6634805668288157, "2025": 0.514245}, "desc": "Lucro bruto ÷ receita. Mede poder de precificação e eficiência de custos de produção; margens altas indicam marca forte ou vantagem de custo."}, "mg_ebit": {"label": "Margem EBIT Ajustada", "kind": "pct", "formula": "Lucro Operacional Ajustado / Receita Líquida", "v": {"2024": 0.22376634802526915, "2023": 0.21794111119706056, "2022": 0.20641591678556004, "2021": 0.22721716190099703, "2020": 0.26826521523150454, "2019": 0.30151031283073665, "2018": 0.3431580239076262, "2017": 0.34521175226114054, "2016": 0.35022348854486496, "2015": 0.40957986406761904, "2014": 0.41795442337832467, "2025": 0.234828}, "desc": "Resultado operacional ajustado ÷ receita. Rentabilidade do negócio antes de juros e impostos — isola a performance operacional da estrutura de capital."}, "mg_ebitda": {"label": "Margem EBITDA Ajustada", "kind": "pct", "formula": "EBITDA Ajustado / Receita Líquida", "v": {"2024": 0.3034335240859135, "2023": 0.29842976251785003, "2022": 0.28114098686497324, "2021": 0.3012921251152984, "2020": 0.3567790643895922, "2019": 0.3914096919687908, "2018": 0.4317168669374034, "2017": 0.4206217229671696, "2016": 0.42723681680947706, "2015": 0.4753891688811469, "2014": 0.48078324284700547, "2025": 0.312253}, "desc": "EBITDA ajustado ÷ receita. Geração operacional de caixa antes de depreciação; boa para comparar empresas com diferentes níveis de investimento e depreciação."}, "mg_liq": {"label": "Margem Líquida", "kind": "pct", "formula": "Lucro Líquido / Receita Líquida", "v": {"2024": 0.16597668935649784, "2023": 0.18762288545713426, "2022": 0.18682141952152947, "2021": 0.1801220242016954, "2020": 0.20096118467257074, "2019": 0.23436792377365917, "2018": 0.22590898239298285, "2017": 0.16389354193996572, "2016": 0.28690178167844577, "2015": 0.2756650927059487, "2014": 0.3246346762557962, "2025": 0.181187}, "desc": "Lucro líquido ÷ receita. Quanto de cada real de receita chega à última linha, já considerando custos, despesas, financeiro e impostos."}, "giro": {"label": "Giro dos Ativos", "kind": "x", "formula": "Receita Líquida / Ativo Total Médio", "v": {"2024": 0.6061464950126966, "2023": 0.5893289210905798, "2022": 0.5764296707434423, "2021": 0.5523476804477795, "2020": 0.5144894924274606, "2019": 0.526747848108838, "2018": 0.5456209063770276, "2017": 0.556152175497296, "2016": 0.5241141973344178, "2015": 0.5756567649997456, "2014": 0.5392653401689093, "2025": 0.573758}, "desc": "Receita ÷ ativo total médio. Quantos reais de receita cada real de ativo gera — eficiência no uso dos ativos."}, "alav": {"label": "Alavancagem", "kind": "x", "formula": "Ativo Total Médio / Patrimônio Líquido Médio", "v": {"2024": 1.8084136038664906, "2023": 1.622839801761564, "2022": 1.648782060657713, "2021": 1.741579183565949, "2020": 1.8183020720735528, "2019": 1.6955629489819388, "2018": 1.8227989960842192, "2017": 1.8767796422914227, "2016": 1.7289580710631403, "2015": 1.919086258868563, "2014": 1.642055881956765, "2025": 1.633057}, "desc": "Ativo médio ÷ patrimônio líquido médio. Quanto de ativo é sustentado por cada real de capital próprio — a alavancagem financeira do modelo DuPont."}, "roa": {"label": "ROA", "kind": "pct", "formula": "Lucro Líquido / Ativo Total Médio", "v": {"2024": 0.1006061885072523, "2023": 0.11057159265835435, "2022": 0.10768940934261775, "2021": 0.09948998226536526, "2020": 0.10339241789981209, "2019": 0.12345279951351115, "2018": 0.1232606637319713, "2017": 0.09114974989986925, "2016": 0.15036929701821294, "2015": 0.1586884754904614, "2014": 0.17506422912170566, "2025": 0.103957}, "desc": "Lucro líquido ÷ ativo total médio. Retorno gerado por todo o capital aplicado na empresa — próprio e de terceiros."}, "lpa": {"label": "LPA", "kind": "num", "formula": "Lucro Líquido / n. Ações em Circulação", "v": {"2024": 0.9128975879464347, "2023": 0.9128287416544943, "2022": 0.912251795612391, "2021": 0.7990543753114466, "2020": 0.7171478682621221, "2019": 0.7423259308262347, "2018": 0.6934186360057027, "2017": 0.4629335822527715, "2016": 0.7929274011225704, "2015": 0.7853171184019488, "2014": 0.762681097468278, "2025": 0.988491}, "desc": "Lucro líquido ÷ número de ações. Mede quanto de lucro cabe a cada ação; é a base para o P/L e para comparar a geração de lucro com o preço pago pelo papel."}, "ebitda": {"label": "EBITDA Ajustado", "kind": "money", "formula": "EBIT Ajustado + Depreciação & Amortização", "v": {"2024": 27142.94799999999, "2023": 23795.851000000006, "2022": 22409.427000000025, "2021": 21950.456999999995, "2020": 20828.405000000006, "2019": 20355.307999999997, "2018": 21685.715000000004, "2017": 20147.47599999999, "2016": 19483.093000000004, "2015": 22210.248999999993, "2014": 18308.123, "2025": 27553.945298}, "desc": "Geração operacional de caixa antes de juros, impostos, depreciação e amortização. É o combustível bruto do caixa, antes das decisões de giro, investimento e financiamento."}, "nopat": {"label": "NOPAT Ajustado", "kind": "money", "formula": "EBIT Ajustado * (1 - Alíquota de IR e CSLL %)", "v": {"2024": 15250.147091051775, "2023": 17290.701074492255, "2022": 17210.923201463305, "2021": 15787.902809536266, "2020": 13615.538449207439, "2019": 14765.81526674524, "2018": 14906.998993572664, "2017": 10039.626005448386, "2016": 15595.636407830207, "2015": 14924.273986726377, "2014": 13693.014626757054, "2025": 17058.787984}, "desc": "Lucro operacional depois de impostos, sem o efeito da dívida. É o resultado que o capital investido gera e a base do ROIC."}, "mg_nopat": {"label": "Margem NOPAT", "kind": "pct", "formula": "NOPAT Ajustado / Receita Líquida", "v": {"2024": 0.17048280366106083, "2023": 0.21684703839454436, "2022": 0.2159223407950883, "2021": 0.2167048635296738, "2020": 0.23322664741101146, "2019": 0.28393002971140613, "2018": 0.2967669224161719, "2017": 0.2095987005199909, "2016": 0.34199036338836775, "2015": 0.31943983188591785, "2014": 0.359587488930664, "2025": 0.193317}, "desc": "NOPAT ÷ receita. Margem operacional líquida de impostos — a rentabilidade da operação por real de receita."}, "fcff": {"label": "FCFF", "kind": "money", "formula": "Fluxo de Caixa Operacional - Capex", "v": {"2024": 20610.19399999999, "2023": 18213.915000000005, "2022": 13949.906000000028, "2021": 15510.308999999997, "2020": 14255.258000000009, "2019": 13408.329999999993, "2018": 14950.556000000006, "2017": 14736.104999999992, "2016": 6499.991000000006, "2015": 16766.380999999994, "2014": 11902.563999999998, "2025": 19519.7}, "desc": "Fluxo de caixa livre para a firma: o que sobra após o capex, disponível a credores e acionistas."}, "fcfe": {"label": "FCFE", "kind": "money", "formula": "FCFF - Pagamento de Juros - Pagamento Principal + Captações Dívidas", "v": {"2024": 19650.132, "2023": 13022.546000000004, "2022": 9158.484, "2021": 10923.692000000003, "2020": 13810.984000000006, "2019": 8362.986999999992, "2018": 12986.351999999993, "2017": 11059.119000000002, "2016": 4624.0470000000005, "2015": 15798.873000000001, "2014": 10605.775999999989, "2025": 18506.4}, "desc": "Fluxo de caixa livre para o acionista: o que resta após capex e serviço da dívida (juros e principal)."}, "capex_da": {"label": "Capex / D&A", "kind": "x", "formula": "Capex / Depreciação & Amortização", "v": {"2024": 0.6419529852476213, "2023": 0.9196762124504045, "2022": 1.0773709968520462, "2021": 1.3895330598198488, "2020": 0.9744381549536995, "2019": 1.0332210536042306, "2018": 0.8226708799893174, "2017": 0.9274230409434113, "2016": 1.6687800843108138, "2015": 2.0818253963091373, "2014": 1.8066096330712378, "2025": 0.647414}, "desc": "Capex ÷ depreciação & amortização. Acima de 1× indica expansão; abaixo, reposição parcial dos ativos."}, "capex_drec": {"label": "Capex / Δ Receita", "kind": "x", "formula": "Capex / Variação Receita Líquida", "v": {"2024": 0.6075026523686476, "2023": 229.198192728234, "2022": 1.0940142896783334, "2021": 0.3478496621855012, "2020": 0.7578655387299401, "2019": 2.0631559423244403, "2018": 1.4364677581194234, "2017": 2.5518029011000616, "2016": -5.727394906852334, "2015": 0.5002488902365704, "2014": 0.10380643945845704}, "desc": "Capex por real adicional de receita. Mede a intensidade de capital do crescimento (sem sentido quando a receita cai)."}, "nig": {"label": "NIG", "kind": "money", "formula": "Ativo Circulante Operacional - Passivo Circulante Operacional", "v": {"2024": -5844.873999999996, "2023": -5087.242999999995, "2022": -3933.0040000000045, "2021": -5865.503000000004, "2020": -3847.418999999998, "2019": -5028.378000000004, "2018": -6467.4050000000025, "2017": -6942.994999999995, "2016": 200.44800000000214, "2015": -2991.328999999998, "2014": -2852.339}, "desc": "Necessidade de Investimento em Giro: recursos presos no ciclo operacional (clientes + estoques − fornecedores). Negativo indica que os fornecedores financiam o giro."}, "nig_rec": {"label": "NIG / Receita", "kind": "pct", "formula": "Necessidade de Capital de Giro / Receita Líquida", "v": {"2024": -0.06534038659537383, "2023": -0.06380039614303322, "2022": -0.04934211954209661, "2021": -0.08050993488382314, "2020": -0.0659041607427328, "2019": -0.09669005667134321, "2018": -0.1287523987018781, "2017": -0.14494989444099315, "2016": 0.004395542609986359, "2015": -0.06402654050209305, "2014": -0.07490428123729477}, "desc": "NIG em proporção à receita — quanto de capital de giro cada real de receita exige."}, "tesouraria": {"label": "Saldo em Tesouraria", "kind": "money", "formula": "Ativo Circulante Financeiro - Passivo Circulante Financeiro", "v": {"2024": 21285.875000000004, "2023": 13878.331, "2022": 13205.851999999999, "2021": 16867.534, "2020": 14102.761999999999, "2019": 10477.606000000002, "2018": 8946.268999999998, "2017": 7236.021, "2016": 6879.424999999999, "2015": 13922.747, "2014": 10990.71, "2025": 14994.0}, "desc": "Saldo financeiro de curto prazo (aplicações − dívidas de curto prazo). Positivo é folga de liquidez; negativo, aperto."}, "pmr": {"label": "PMR", "kind": "days", "formula": "Clientes / (Receita/360)", "v": {"2024": 25.23289604450174, "2023": 25.921821146296516, "2022": 24.158893356620407, "2021": 23.677200553432602, "2020": 26.535735110227986, "2019": 31.11980128110463, "2018": 34.968852112553805, "2017": 33.11728386040742, "2016": 34.18868514862575, "2015": 31.446321191539212, "2014": 28.634284867042055, "2025": 25.912412}, "desc": "Prazo médio de recebimento de clientes, em dias — quanto menor, mais rápido o caixa entra."}, "pme": {"label": "PME", "kind": "days", "formula": "Estoques / (Custo da Mercadoria Vendida/360)", "v": {"2024": 96.48781657686577, "2023": 88.13208105117509, "2022": 115.09279745180784, "2021": 111.05322142362388, "2020": 101.1644012251488, "2019": 99.28336257705281, "2018": 101.02357249877048, "2017": 86.17885477693589, "2016": 93.83307970427933, "2015": 97.23572789420601, "2014": 95.83314266521873, "2025": 88.354497}, "desc": "Prazo médio de estoques, em dias — quanto menor, menos capital preso em estoque."}, "pmp": {"label": "PMP", "kind": "days", "formula": "Fornecedores / (Compras/360)", "v": {"2024": 198.90513883498505, "2023": 233.31006706398855, "2022": 205.4257711689963, "2021": 232.64429944996718, "2020": 242.91768760173662, "2019": 243.1906534550212, "2018": 249.65633863715615, "2017": 240.3517502521843, "2016": 211.08426939618002, "2015": 234.96977680983974, "2014": 233.90478347693, "2025": 205.001343}, "desc": "Prazo médio de pagamento a fornecedores, em dias — quanto maior, mais o fornecedor financia a operação."}, "ciclo_caixa": {"label": "Ciclo de Caixa", "kind": "days", "formula": "PME + PMR - PMP", "v": {"2024": -77.18442621361754, "2023": -119.25616486651694, "2022": -66.17408036056807, "2021": -97.91387747291068, "2020": -115.21755126635983, "2019": -112.78748959686376, "2018": -113.66391402583187, "2017": -121.05561161484098, "2016": -83.06250454327494, "2015": -106.28772772409451, "2014": -109.4373559446692, "2025": -90.734434}, "desc": "Dias entre pagar o fornecedor e receber do cliente (PME + PMR − PMP). Negativo é excelente: a empresa recebe antes de pagar."}, "ciclo_op": {"label": "Ciclo Operacional", "kind": "days", "formula": "PME + PMR", "v": {"2024": 121.72071262136751, "2023": 114.05390219747161, "2022": 139.25169080842824, "2021": 134.7304219770565, "2020": 127.70013633537678, "2019": 130.40316385815743, "2018": 135.99242461132428, "2017": 119.29613863734332, "2016": 128.02176485290508, "2015": 128.68204908574523, "2014": 124.46742753226079, "2025": 114.266909}, "desc": "Dias entre adquirir/produzir o estoque e receber do cliente (PME + PMR). Mostra quanto tempo o capital fica preso na operação antes de virar caixa; o financiamento dos fornecedores (PMP) é o que reduz esse ciclo até o ciclo de caixa."}, "part_terc": {"label": "Cap. Terceiros / Ativo", "kind": "pct", "formula": "Passivo Total / Ativo Total", "v": {"2024": 0.3872268119019827, "2023": 0.3957983652394184, "2022": 0.39599170133438283, "2021": 0.3938231467325156, "2020": 0.3997350039412819, "2019": 0.3851563308409869, "2018": 0.3997267099270948, "2017": 0.46200851882771005, "2016": 0.4435772424555129, "2015": 0.4418303940259914, "2014": 0.3950272903741188, "2025": 0.388128}, "desc": "Quanto do ativo é financiado por capital de terceiros (passivo). Mede a dependência de recursos de fora da empresa."}, "part_prop": {"label": "Cap. Próprio / Ativo", "kind": "pct", "formula": "Patrimônio Líquido / Ativo Total", "v": {"2024": 0.6127731880980173, "2023": 0.6042016347605814, "2022": 0.6040082986656171, "2021": 0.6061768532674845, "2020": 0.6002649960587182, "2019": 0.6148436691590132, "2018": 0.6002732900729051, "2017": 0.53799148117229, "2016": 0.5564227575444872, "2015": 0.5581696059740086, "2014": 0.6049727096258811, "2025": 0.611872}, "desc": "Quanto do ativo é bancado pelo patrimônio líquido (acionistas). Complemento do capital de terceiros — quanto maior, mais sólida a estrutura."}, "div_bruta": {"label": "Dívida Bruta", "kind": "money", "formula": "Empréstimos e Endividamentos Totais", "v": {"2024": 11939.970000000001, "2023": 5027.217, "2022": 5235.518, "2021": 4525.5689999999995, "2020": 7246.969, "2019": 4019.364, "2018": 4910.644, "2017": 6309.179999999999, "2016": 7190.316999999999, "2015": 4259.187, "2014": 5090.112, "2025": 8314.7}, "desc": "Total de obrigações onerosas (empréstimos e financiamentos). É o endividamento antes de descontar o caixa disponível."}, "perfil_obr": {"label": "Perfil das Obrigações", "kind": "pct", "formula": "Passivo Circulante / Passivo Total", "v": {"2024": 0.7848518535675258, "2023": 0.7810407328669985, "2022": 0.742089475106981, "2021": 0.71203629958531, "2020": 0.6689511365217881, "2019": 0.6382492135963975, "2018": 0.6588922798453063, "2017": 0.7116061052868717, "2016": 0.7736901805572417, "2015": 0.7565247309029851, "2014": 0.7658212524195104, "2025": 0.809756}, "desc": "Parcela do passivo que vence no curto prazo. Quanto maior, mais pressão de liquidez no curto prazo."}, "db_pl": {"label": "Dívida Bruta / PL", "kind": "x", "formula": "Dívida Bruta / Patrimônio Líquido", "v": {"2024": 0.11990267493497776, "2023": 0.0627274583254735, "2022": 0.06283036757936818, "2021": 0.05386452462701958, "2020": 0.09643194425142597, "2019": 0.0642522488448551, "2018": 0.0854696790562767, "2017": 0.13264511495581988, "2016": 0.1541290631018793, "2015": 0.08461910547963031, "2014": 0.11662620238911654, "2025": 0.093661}, "desc": "Dívida bruta para cada real de capital próprio. Mede a alavancagem sobre o patrimônio."}, "db_ebitda": {"label": "Dívida Bruta / EBITDA", "kind": "x", "formula": "Dívida Bruta / EBITDA", "v": {"2024": 0.43989215909782553, "2023": 0.2112644342915073, "2022": 0.23363015930750902, "2021": 0.20617197172705792, "2020": 0.3479368199341235, "2019": 0.19746023985488212, "2018": 0.2264460267969029, "2017": 0.31314989530202203, "2016": 0.3690541845691543, "2015": 0.191766737959579, "2014": 0.2780247871395664, "2025": 0.301761}, "desc": "Anos de EBITDA necessários para quitar a dívida bruta. Referência de mercado: abaixo de ~2–3× é confortável."}, "dl_ebitda": {"label": "Dívida Líquida / EBITDA", "kind": "x", "formula": "Dívida Líquida / EBITDA", "v": {"2024": -0.6661822805687874, "2023": -0.4854257156005893, "2022": -0.462504864582213, "2021": -0.6473493012013374, "2020": -0.56448398233086, "2019": -0.3959375117291274, "2018": -0.3095856419767574, "2017": -0.20742975447644174, "2016": -0.05510639404123363, "2015": -0.43649704242397297, "2014": -0.29565450264890614, "2025": -0.440173}, "desc": "Anos de EBITDA para quitar a dívida líquida. Negativo indica caixa líquido — folga financeira elevada."}, "db_fco": {"label": "Dívida Bruta / FCO", "kind": "x", "formula": "Dívida Bruta / Fluxo de Caixa Operacional", "v": {"2024": 0.47408985240283186, "2023": 0.2084570877243439, "2022": 0.25705890760429695, "2021": 0.1966853322568936, "2020": 0.3756751308064721, "2019": 0.22037347261678553, "2018": 0.26386913936046397, "2017": 0.3488426484214285, "2016": 0.5817053246342958, "2015": 0.18384554233845152, "2014": 0.31372239642642924, "2025": 0.347272}, "desc": "Anos de fluxo de caixa operacional necessários para quitar toda a dívida bruta. Quanto menor, mais rápido o caixa gerado pela própria operação liquidaria o endividamento."}, "dl_fco": {"label": "Dívida Líquida / FCO", "kind": "x", "formula": "Dívida Líquida / Fluxo de Caixa Operacional", "v": {"2024": -0.7179720132224551, "2023": -0.47897522988171154, "2022": -0.5088854778149172, "2021": -0.6175626654122112, "2020": -0.6094859231640241, "2019": -0.44188199337305595, "2018": -0.36074864311940746, "2017": -0.2310725502340647, "2016": -0.08685901467992856, "2015": -0.41846691635585026, "2014": -0.33361571836656906, "2025": -0.506559}, "desc": "Anos de fluxo de caixa operacional para quitar a dívida líquida. Negativo indica caixa líquido (mais caixa que dívida)."}, "kd": {"label": "Kd (Custo da Dívida)", "kind": "pct", "formula": "Despesas com Juros / Dívida Bruta Média", "v": {"2024": 0.05481955138082119, "2023": 0.048679744969103704, "2022": 0.6174623532038827, "2021": 0.46178452416430255, "2020": 0.37281197806114397, "2019": 0.49443157315975816, "2018": 0.3626170082679791, "2017": 0.3468998335079628, "2016": 0.286732971234047, "2015": 0.2952113029785447, "2014": 0.28600641418915335, "2025": 0.056031}, "desc": "Custo médio da dívida onerosa (juros ÷ dívida média). Comparado ao retorno dos ativos, indica se a dívida ajuda ou pesa."}, "kd_pos": {"label": "Kd após IR", "kind": "pct", "formula": "Kd * (1 - Alíquota de IR e CSLL %)", "v": {"2024": 0.03618090391134198, "2023": 0.032128631679608444, "2022": 0.4075251531145625, "2021": 0.30477778594843963, "2020": 0.246055905520355, "2019": 0.32632483828544034, "2018": 0.2393272254568662, "2017": 0.2289538901152554, "2016": 0.189243761014471, "2015": 0.19483945996583948, "2014": 0.1887642333648412, "2025": 0.036981}, "desc": "Custo da dívida já líquido do benefício fiscal dos juros (dedutíveis). É o custo efetivo da dívida usado no WACC."}, "imob_lp": {"label": "Imob. Recursos de LP", "kind": "x", "formula": "(Inv. + Imob. + Intang.) / (Dívida Longo Prazo + Patrimônio Líquido)", "v": {"2024": 0.8294607308553602, "2023": 0.8743167203738887, "2022": 0.8954150011024669, "2021": 0.9049333401320626, "2020": 0.91697023566439, "2019": 0.956926567050962, "2018": 1.0143763256440037, "2017": 1.0940820587151456, "2016": 1.140323769477645, "2015": 1.0617228284247668, "2014": 1.038849462919383, "2025": 0.886991}, "desc": "Quanto dos recursos de longo prazo (dívida de LP + PL) está imobilizado em ativos permanentes. Acima de 1× sinaliza que o longo prazo não cobre o imobilizado."}, "imob_pp": {"label": "Imob. Capital Próprio", "kind": "x", "formula": "(Inv. + Imob. + Intang.) / Patrimônio Líquido", "v": {"2024": 0.8475886356642023, "2023": 0.8983497438766379, "2022": 0.9253754571087038, "2021": 0.9292042286798017, "2020": 0.9420258438183841, "2019": 0.9937873430376508, "2018": 1.052554679148871, "2017": 1.1592054639229878, "2016": 1.1834839319390058, "2015": 1.1105948978489195, "2014": 1.0777561401599813, "2025": 0.909168}, "desc": "Quanto do patrimônio líquido está imobilizado em ativos permanentes. Mede se o capital próprio banca os ativos de longo prazo."}, "cob": {"label": "Cobertura (EBITDA/Juros)", "kind": "x", "formula": "EBITDA / Despesas com Juros", "v": {"2024": 143.4033083787253, "2023": 139.6216122653743, "2022": 9.6249303667231, "2021": 15.330950974106246, "2020": 11.65812437031233, "2019": 13.441640522284521, "2018": 14.573165158884938, "2017": 12.819347359392632, "2016": 12.591671298390748, "2015": 20.90167851489639, "2014": 24.407999338743373, "2025": 145.195175}, "desc": "Quantas vezes o EBITDA cobre as despesas de juros. Quanto maior, menor o risco de não honrar o serviço da dívida."}, "cob_cx": {"label": "Cobertura Caixa (FCO/Juros)", "kind": "x", "formula": "Fluxo de Caixa Operacional / Despesas com Juros", "v": {"2024": 133.0591461191798, "2023": 141.50193333372454, "2022": 8.747699256400368, "2021": 16.070402172409892, "2020": 10.797336281204528, "2019": 12.04405199072603, "2018": 12.50633308647916, "2017": 11.507702116125383, "2016": 7.988596264460678, "2015": 21.80225125775687, "2014": 21.6306801744331, "2025": 126.166816}, "desc": "Quantas vezes o caixa operacional (FCO) cobre os juros. Versão em caixa da cobertura — mais conservadora que a de EBITDA."}, "liq_cor": {"label": "Liquidez Corrente", "kind": "x", "formula": "Ativo Circulante / Passivo Circulante", "v": {"2024": 1.0965214441501756, "2023": 0.8916752065003358, "2022": 0.9328122631229017, "2021": 0.993843912400853, "2020": 1.055697831564667, "2019": 1.1043581046812423, "2018": 1.0047857585245183, "2017": 0.8381646331377282, "2016": 0.8301640911041872, "2015": 0.9393726602555053, "2014": 0.9497652737257457, "2025": 0.962199}, "desc": "Ativo circulante ÷ passivo circulante. Acima de 1× indica ativos de curto prazo suficientes para as obrigações de curto prazo."}, "liq_seca": {"label": "Liquidez Seca", "kind": "x", "formula": "(Ativo Circulante - Estoques - Desp. Antecipadas) / Passivo Circulante", "v": {"2024": 0.8598324102951942, "2023": 0.6570929320954031, "2022": 0.6140442931467756, "2021": 0.7108142440543638, "2020": 0.8285064468078163, "2019": 0.8653213163966479, "2018": 0.7905050906302724, "2017": 0.6895763442387293, "2016": 0.6522822790991062, "2015": 0.7617027160817562, "2014": 0.7576494116802904, "2025": 0.731491}, "desc": "Liquidez corrente excluindo estoques (menos líquidos). Teste mais rígido da capacidade de pagar o curto prazo."}, "liq_imed": {"label": "Liquidez Imediata", "kind": "x", "formula": "Caixa e Equivalentes / Passivo Circulante", "v": {"2024": 0.6041393788872494, "2023": 0.39839551358951103, "2022": 0.379396346442171, "2021": 0.4770779423237641, "2020": 0.5612755602461367, "2019": 0.476398715718779, "2018": 0.45527021125543415, "2017": 0.35664198964093363, "2016": 0.2835795945248517, "2015": 0.4590042775320863, "2014": 0.47812731975387796, "2025": 0.445619}, "desc": "Caixa e aplicações financeiras ÷ passivo circulante. O teste mais rígido de liquidez: mede a capacidade de honrar o curto prazo apenas com o que já é caixa hoje."}, "liq_geral": {"label": "Liquidez Geral", "kind": "x", "formula": "(Ativo Circulante + Realizável Longo Prazo) / Passivo Total", "v": {"2024": 1.1929452074440983, "2023": 1.0986509970765705, "2022": 1.0571827999488048, "2021": 1.0620666724729155, "2020": 1.0487822320728224, "2019": 0.9581495763167417, "2018": 0.8808898177710076, "2017": 0.7685164291762522, "2016": 0.7698379772383247, "2015": 0.860284146609806, "2014": 0.8809187518207078, "2025": 1.143194}, "desc": "(Ativo circulante + realizável de longo prazo) ÷ (passivo circulante + não circulante). Mede a capacidade de pagar todas as obrigações com todos os ativos, exceto os permanentes."}, "roe": {"label": "ROE (LL/PL méd)", "kind": "pct", "formula": "Lucro Líquido / Patrimônio Líqiudo Médio", "v": {"2024": 0.1652204145820757, "2023": 0.1830343172269973, "2022": 0.17797104772090508, "2021": 0.16489019034208477, "2020": 0.1703893340191561, "2019": 0.20312056381119584, "2018": 0.2161074062213101, "2017": 0.16664712107809096, "2016": 0.26980396310328963, "2015": 0.2740869270015114, "2014": 0.28137267500877783, "2025": 0.169769}, "desc": "Lucro líquido ÷ patrimônio líquido médio. O retorno do acionista; pelo DuPont, é margem líquida × giro × alavancagem."}, "roe_mkt": {"label": "ROE (LL/MktCap)", "kind": "pct", "formula": "Lucro Líquido / Market Cap. Médio", "v": {"2024": 0.07408787905566591, "2023": 0.0672805481695394, "2022": 0.06319818102512338, "2021": 0.053677901096821155, "2020": 0.04345719169932667, "2019": 0.045523947227028516, "2018": 0.03939813498738998, "2017": 0.026533408022312688, "2016": 0.0486869519179409, "2015": 0.04816144074143933, "2014": 1.1655930692860206, "2025": 0.079664}, "desc": "Lucro líquido ÷ valor de mercado médio. Retorno sobre o preço que o mercado paga pela empresa — aproxima o inverso do P/L."}, "roic": {"label": "ROIC (NOPAT/Cap.Inv.)", "kind": "pct", "formula": "NOPAT Ajustado / (Capital Investido Médio = Dívida Líquida + PL)", "v": {"2024": 0.19315746827125369, "2023": 0.22840176013991537, "2022": 0.22131424356863516, "2021": 0.21242725969188206, "2020": 0.20555381188178962, "2019": 0.25098769238500407, "2018": 0.2886419704869067, "2017": 0.19992915205660106, "2016": 0.2958933997704421, "2015": 0.3119000644630337, "2014": 0.32296709734066625, "2025": 0.215737}, "desc": "NOPAT ÷ capital investido médio (dívida líquida + PL). Retorno sobre o capital efetivamente empregado na operação, independente de como ela é financiada. É o indicador central de criação de valor."}, "roic_ev": {"label": "ROIC (NOPAT/EV)", "kind": "pct", "formula": "NOPAT Ajustado / Enterprise Value", "v": {"2024": 0.08048091947139666, "2023": 0.07992870623195451, "2022": 0.07492028348306956, "2021": 0.0660007496847414, "2020": 0.05092784802668645, "2019": 0.05539397647361915, "2018": 0.051911409312352934, "2017": 0.03358004690744849, "2016": 0.057139302447497244, "2015": 0.05563033820439016, "2014": 0.05362614753001923, "2025": 0.083367}, "desc": "NOPAT ÷ enterprise value. O retorno do capital operacional medido contra o valor de mercado da firma — quanto o negócio rende para quem compra a empresa hoje."}, "ev": {"label": "Enterprise Value", "kind": "money", "formula": "Capitalização de Mercado + Dívida Líquida", "v": {"2024": 169976.501, "2023": 208998.96775, "2022": 223654.12748, "2021": 235792.16400000002, "2020": 242623.69900000002, "2019": 292075.448, "2018": 241044.44, "2017": 333280.13300000003, "2016": 264671.742, "2015": 281209.49, "2014": 255342.128, "2025": 204621.825}, "desc": "Valor da firma: capitalização de mercado + dívida líquida. É o preço de comprar toda a empresa, já líquido do caixa."}, "mktcap": {"label": "Market Cap", "kind": "money", "formula": "Quantidade de Ações * Cotação da Ação", "v": {"2024": 184644.959, "2023": 216151.04675, "2022": 228567.65448, "2021": 242690.276, "2020": 246251.42, "2019": 293678.223, "2018": 241790.81, "2017": 334262.346, "2016": 257473.325, "2015": 279978.928, "2014": 254851.916, "2025": 216750.325}, "desc": "Valor de mercado do capital próprio (nº de ações × cotação). O que o mercado paga hoje pelos acionistas."}, "cresc_mkt": {"label": "Crescimento do Market Cap", "kind": "pct", "formula": "Crescimento Capitalização de Mercado %", "v": {"2024": -0.14575958906384523, "2023": -0.05432355579028991, "2022": -0.058191954588242445, "2021": -0.014461415085443963, "2020": -0.16149240660585173, "2019": 0.2145962991728263, "2018": -0.27664359179720477, "2017": 0.29824068570986917, "2016": -0.08038320298161872, "2015": 0.09859455794713368, "2025": 0.173876}, "desc": "Variação % do valor de mercado no ano. Sintetiza a percepção do mercado sobre resultado, risco e perspectivas."}, "debt_pct": {"label": "Debt % (DL/EV)", "kind": "pct", "formula": "Dívida Líquida / Enterprise Value", "v": {"2024": -0.08629697583903084, "2023": -0.034220642699801095, "2022": -0.02196931062870452, "2021": -0.029255051919367434, "2020": -0.014952047202940383, "2019": -0.005487537589944909, "2018": -0.003096399983339173, "2017": -0.002947109361601221, "2016": 0.02719752756983025, "2015": 0.004375961849651661, "2014": 0.001919824213261037, "2025": -0.059273}, "desc": "Peso da dívida líquida no enterprise value. Negativo indica caixa líquido (o caixa supera a dívida)."}, "equity_pct": {"label": "Equity % (MktCap/EV)", "kind": "pct", "formula": "Capitalização de Mercado / Enterprise Value", "v": {"2024": 1.0862969758390308, "2023": 1.034220642699801, "2022": 1.0219693106287044, "2021": 1.0292550519193675, "2020": 1.0149520472029403, "2019": 1.005487537589945, "2018": 1.003096399983339, "2017": 1.0029471093616011, "2016": 0.9728024724301697, "2015": 0.9956240381503484, "2014": 0.9980801757867389, "2025": 1.059273}, "desc": "Peso do capital próprio no enterprise value. Ultrapassa 100% quando a empresa tem caixa líquido."}, "ev_ebitda": {"label": "EV / EBITDA", "kind": "x", "formula": "Enterprise Value / EBITDA Ajustado", "v": {"2024": 6.262271179976473, "2023": 8.783000353717123, "2022": 9.980359046217458, "2021": 10.742016168501642, "2020": 11.64869316685555, "2019": 14.348859177173837, "2018": 11.115355892116076, "2017": 16.5420290362922, "2016": 13.584688119078422, "2015": 12.661248867583614, "2014": 13.946930987955456, "2025": 7.426226}, "desc": "Enterprise value ÷ EBITDA. Quantos anos de EBITDA o mercado paga pela firma inteira; múltiplo-chave para comparar empresas independentemente da estrutura de capital."}, "pe": {"label": "P/L", "kind": "x", "formula": "Capitalização de Mercado / Lucro Líquido", "v": {"2024": 12.43646362920398, "2023": 14.448156085986392, "2022": 15.349050573213017, "2021": 18.493953903630377, "2020": 20.98987778037562, "2019": 24.095029820323248, "2018": 21.30745410307453, "2017": 42.57911857028109, "2016": 19.67930529976177, "2015": 21.73899318524446, "2014": 20.61571948724557, "2025": 13.556724}, "desc": "Preço ÷ lucro (market cap ÷ lucro líquido). Quantos anos de lucro o mercado paga pela ação; múltiplos altos costumam embutir expectativa de crescimento."}, "pvp": {"label": "P/VP", "kind": "x", "formula": "Capitalização de Mercado / Patrimônio Líquido", "v": {"2024": 1.8542278160966312, "2023": 2.6970400873919105, "2022": 2.74299309977206, "2021": 2.8885641448269115, "2020": 3.276749659792181, "2019": 4.694644790695953, "2018": 4.208365120635334, "2017": 7.027580019998169, "2016": 5.519106091703006, "2015": 5.562462141367782, "2014": 5.839245017530091, "2025": 2.441575}, "desc": "Preço ÷ valor patrimonial (market cap ÷ PL). Acima de 1× o mercado paga mais que o patrimônio contábil — reflete intangíveis e retorno acima do custo de capital."}, "payout": {"label": "Payout", "kind": "pct", "formula": "(Dividendos + JCP) / Lucro Líquido", "v": {"2024": 0.7075734776635626, "2023": 0.7687066954295984, "2022": 0.8058255674009319, "2021": 0.7239086491618102, "2020": 0.6577245330748698, "2019": 0.6331809799733058, "2018": 0.6649454383307289, "2017": 0.7503185195319166, "2016": 0.6959934745070413, "2015": 0.5604936116713639, "2014": 0.7364509794071664, "2025": 0.713261}, "desc": "Parcela do lucro distribuída como dividendos e JCP. Payout alto remunera o acionista, mas reduz o caixa retido para reinvestir e para a resiliência futura."}, "dy": {"label": "Dividend Yield (líq. IR)", "kind": "pct", "formula": "", "v": {}, "desc": "Dividendos e JCP por ação (líquidos de IR) ÷ preço da ação. É o retorno em caixa que o acionista recebe sobre o preço pago — comparável a uma taxa de juros e a outros investimentos."}, "div_acao": {"label": "Div+JCP por Ação", "kind": "num", "formula": "LPA ou EPS * Payout Ratio", "v": {"2024": 0.6459421210539368, "2023": 0.7016975654903849, "2022": 0.735115820811874, "2021": 0.5784423734385434, "2020": 0.47168574679834246, "2019": 0.47002666034015167, "2018": 0.46108555886550817, "2017": 0.34734764007750624, "2016": 0.5518722969391362, "2015": 0.44016522800045643, "2014": 0.5616772412058458, "2025": 0.705052}, "desc": "Total distribuído como dividendos e JCP ÷ número de ações. Quanto cada ação recebeu de remuneração direta no período."}, "aliq_ir": {"label": "Alíquota Efetiva de IR", "kind": "pct", "formula": "Imposto de Renda e Contribuição Social / Lucro Antes do IR", "v": {"2024": 0.23812134771127955, "2023": 0.005020038654051556, "2022": -0.046054704295910597, "2021": 0.04626542415798525, "2020": 0.13061167020948242, "2019": 0.058307402338174184, "2018": 0.1351887418023544, "2017": 0.39284019403419135, "2016": 0.02350820383494213, "2015": 0.22007925703793785, "2014": 0.13964904109850265, "2025": 0.176773}, "desc": "Imposto de renda e CSLL ÷ lucro antes dos impostos. Mostra a mordida efetiva do fisco, que costuma diferir da alíquota nominal (34%) por conta de JCP, incentivos e outros ajustes."}, "pcld": {"label": "PCLD / Clientes", "kind": "pct", "formula": "PCLD / Clientes Bruto", "v": {"2024": 0.11813755020009713, "2023": 0.11156293675561987, "2022": 0.11264464031460435, "2021": 0.12240572970705856, "2020": 0.13584682788841917, "2019": 0.1183545769704239, "2018": 0.10218012129776835, "2017": 0.10582933415478073, "2016": 0.09292967247062153, "2015": 0.09305191369222827, "2014": 1.794871070653866e-05}, "desc": "Provisão para créditos de liquidação duvidosa sobre a carteira de clientes. Aproxima a qualidade dos recebíveis e o risco de inadimplência."}, "lucro_bruto": {"label": "Lucro Bruto", "kind": "money", "formula": "Margem Bruta × Receita", "v": {"2014": 25265.198, "2015": 30658.740999999995, "2016": 28924.661000000004, "2017": 29857.375999999993, "2018": 30981.913, "2019": 30326.960999999996, "2020": 31312.9, "2021": 37194.7, "2022": 39286.789000000026, "2023": 40445.285, "2024": 45837.69999999999, "2025": 45378.3}, "desc": "Receita − CPV. É o que sobra da operação industrial/comercial para cobrir despesas, resultado financeiro, impostos e ainda gerar lucro."}, "ebit": {"label": "EBIT Ajustado", "kind": "money", "formula": "Margem EBIT × Receita", "v": {"2014": 15915.615, "2015": 19135.628999999994, "2016": 15971.088000000005, "2017": 16535.392999999993, "2018": 17237.286000000004, "2019": 15680.079999999998, "2020": 15661.055000000006, "2021": 16553.769999999997, "2022": 16453.177000000025, "2023": 17377.939000000006, "2024": 20016.50399999999, "2025": 20721.845298}, "desc": "Resultado operacional ajustado antes de juros e impostos (EBITDA − depreciação e amortização). Mede o lucro que a operação gera, independentemente da estrutura de capital."}, "lucro_liq": {"label": "Lucro Líquido", "kind": "money", "formula": "Margem Líquida × Receita", "v": {"2014": 12362.019, "2015": 12879.111999999994, "2016": 13083.456000000006, "2017": 7850.381999999992, "2018": 11347.710000000006, "2019": 12188.331999999997, "2020": 11731.913000000008, "2021": 13122.681999999997, "2022": 14891.322000000026, "2023": 14960.45900000001, "2024": 14847.062999999991, "2025": 15988.4}, "desc": "Resultado final do período, após tudo. É a base para dividendos/JCP e para o reinvestimento no negócio."}, "g_sust": {"label": "Crescimento Sustentável g", "kind": "pct", "formula": "ROE × (1 − Payout)", "v": {"2014": 0.07415549292014906, "2015": 0.1204629553745288, "2016": 0.08202216538726151, "2017": 0.04160869990652169, "2018": 0.07240777226496416, "2019": 0.07450848616449246, "2020": 0.058320088860468626, "2021": 0.04552475539151242, "2022": 0.034557427210268415, "2023": 0.0423346120812194, "2024": 0.048314831255220805, "2025": 0.048679}, "desc": "Crescimento sustentável apenas com lucros retidos, sem captar dívida nem emitir ações: ROE × (1 − payout). Comparado ao crescimento real, revela se crescer exige financiamento externo."}, "spread": {"label": "Spread ROIC − Kd", "kind": "pct", "formula": "ROIC − Kd (após IR)", "v": {"2014": 0.13420286397582507, "2015": 0.11706060449719422, "2016": 0.10664963875597111, "2017": -0.029024738058654354, "2018": 0.04931474503004052, "2019": -0.07533714590043628, "2020": -0.040502093638565384, "2021": -0.09235052625655757, "2022": -0.18621090954592734, "2023": 0.19627312846030692, "2024": 0.1569765643599117, "2025": 0.178756}, "desc": "ROIC − custo do capital (aqui, Kd após IR). Positivo significa que o retorno supera o custo do capital: a empresa cria valor. É o veredito da rentabilização (idealmente comparado ao WACC calculado em aula)."}, "cpv": {"label": "Custos (CPV)", "kind": "money", "formula": "Receita Líquida − Lucro Bruto", "desc": "Custo dos produtos vendidos — insumos, embalagens e produção do que foi efetivamente vendido. Quanto menor em relação à receita, maior a margem bruta.", "v": {"2014": 12814.588, "2015": 16061.4, "2016": 16677.9, "2017": 18041.9, "2018": 19249.423, "2019": 21678.159, "2020": 27066.1, "2021": 35659.7, "2022": 40422.069, "2023": 39291.571, "2024": 43615.0, "2025": 42864.2}}, "sgna": {"label": "SG&A", "kind": "money", "formula": "Despesas Comerciais + Administrativas", "desc": "Despesas de vendas, marketing e administrativas (overhead). Tendem a se diluir quando a receita cresce e a pesar quando a receita cai.", "v": {"2024": 14835.3, "2025": 14211.0}}, "res_fin": {"label": "Resultado Financeiro", "kind": "money", "formula": "Receitas − Despesas financeiras (juros, câmbio, derivativos)", "desc": "Efeito líquido de juros, variação cambial e derivativos. Reflete a estrutura de capital e a posição de caixa; negativo indica despesa financeira líquida no período.", "v": {"2024": -2318.2, "2025": -4001.7}}, "volume": {"label": "Volume (mi hl)", "kind": "num", "formula": "Volume vendido, em milhões de hectolitros", "desc": "Quantidade física vendida. Isola o efeito “quanto” foi vendido, sem preço. Ler junto com a Receita por hl responde se a variação da receita veio de volume ou de preço/mix.", "v": {"2024": 181.92, "2025": 175.83}}, "rol_hl": {"label": "Receita Líq./hl (R$)", "kind": "num", "formula": "Receita Líquida ÷ Volume (hl)", "desc": "Receita líquida por hectolitro — proxy de preço e mix. Isola o efeito “a que preço” foi vendido. Se sobe enquanto o volume cai, a empresa está trocando volume por preço/mix.", "v": {"2024": 491.72, "2025": 501.87}}, "saldo_ini": {"label": "Saldo Inicial de Caixa", "kind": "money", "formula": "Caixa e equivalentes no início do período", "desc": "Posição de caixa no começo do ano — o ponto de partida da demonstração de fluxo de caixa (DFC).", "v": {"2024": 16059.0, "2025": 28595.7}}, "var_cg": {"label": "Variação do Capital de Giro", "kind": "money", "formula": "Δ Clientes + Δ Estoques + Δ Fornecedores (na DFC)", "desc": "Caixa liberado (+) ou consumido (−) pela dinâmica de clientes, estoques e fornecedores. Negativo significa que o crescimento do giro drenou caixa no período.", "v": {"2024": -164.9, "2025": -1616.0}}, "fco_dfc": {"label": "FCO — Fluxo de Caixa Operacional", "kind": "money", "formula": "Caixa das atividades operacionais (DFC), após juros e IR", "desc": "Caixa efetivamente gerado pelo negócio no período. É o que sobra para investir, amortizar dívida e remunerar acionistas. (Os indicadores de FCF abaixo usam um FCO analítico que exclui itens financeiros.)", "v": {"2024": 26099.0, "2025": 24450.3}}, "fci": {"label": "FCI — Fluxo de Caixa de Investimento", "kind": "money", "formula": "Capex + compra/venda de ativos e participações", "desc": "Caixa aplicado (−) ou recebido (+) em investimentos: capex, aquisição/venda de imobilizado e de participações. Mede quanto a empresa reinveste no próprio negócio.", "v": {"2024": -5463.5, "2025": -4950.2}}, "fcf": {"label": "FCF — Fluxo de Caixa de Financiamento", "kind": "money", "formula": "Dividendos/JCP + recompras + captações − amortizações", "desc": "Caixa trocado com credores e acionistas: dividendos/JCP, recompras de ações, captação e amortização de dívida e arrendamentos. Muito negativo indica forte devolução de caixa aos acionistas.", "v": {"2024": -10352.0, "2025": -26771.5}}, "efeito_cx": {"label": "Efeito Câmbio sobre o Caixa", "kind": "money", "formula": "Variação cambial sobre os saldos de caixa", "desc": "Impacto da conversão de moedas estrangeiras sobre o caixa. É o item que fecha a conta entre os fluxos do período e o saldo final de caixa.", "v": {"2024": 2253.1, "2025": -2686.0}}, "saldo_fim": {"label": "Saldo Final de Caixa", "kind": "money", "formula": "Saldo inicial + FCO + FCI + FCF + efeito câmbio", "desc": "Posição de caixa no fim do ano. Comparada ao saldo inicial, resume em uma linha se a empresa terminou o período com mais ou menos caixa — e o encadeamento acima explica o porquê.", "v": {"2024": 28595.7, "2025": 18638.2}}, "dl_abs": {"label": "Dívida Líquida", "kind": "money", "formula": "Dívida Bruta − Caixa e Aplicações Financeiras", "desc": "Dívida bruta menos o caixa e as aplicações financeiras. Negativa significa caixa líquido — a empresa tem mais caixa do que dívida, o que praticamente elimina o risco financeiro.", "v": {"2014": -5412.879, "2015": -9694.708, "2016": -1073.643, "2017": -4179.186, "2018": -6713.586, "2019": -8059.43, "2020": -11757.301, "2021": -14209.613, "2022": -10364.469, "2023": -11551.118, "2024": -18082.151, "2025": -12128.5028}}, "cash_conv": {"label": "Cash Conversion (FCO/EBITDA)", "kind": "pct", "formula": "Fluxo de Caixa Operacional ÷ EBITDA Ajustado", "desc": "Quanto do EBITDA se converte em caixa operacional de fato. Próximo de 100% indica lucro de alta qualidade (vira caixa); baixo sinaliza que impostos, juros ou capital de giro consomem a geração.", "v": {"2014": 0.886213, "2015": 1.043086, "2016": 0.634435, "2017": 0.897682, "2018": 0.858175, "2019": 0.896025, "2020": 0.926164, "2021": 1.048233, "2022": 0.908858, "2023": 1.013467, "2024": 0.927867, "2025": 0.868946}}, "cresc_vol": {"label": "Δ Volume", "kind": "pct", "formula": "Variação % do volume vendido (hl)", "desc": "Variação percentual do volume vendido (hectolitros) — o componente de “quantidade” do crescimento da receita.", "v": {"2025": -0.033476}}, "cresc_rol": {"label": "Δ Receita/hl (preço·mix)", "kind": "pct", "formula": "Variação % da receita líquida por hectolitro", "desc": "Variação percentual da receita por hectolitro (preço e mix) — o componente de “preço” do crescimento da receita. Receita ≈ efeito volume + efeito preço/mix.", "v": {"2025": 0.020642}}}}, "modules": [{"id": "empresa", "mx": "00", "nav": "A Empresa"}, {"id": "m1", "mx": "M1", "tag": "Resultado", "nav": "Resultado", "title": "A empresa deu resultado?", "sub": "A leitura da DRE: da receita ao lucro líquido. Quanto a empresa vendeu, a que custo, e quanto sobrou em cada etapa — e se a variação da receita veio de volume ou de preço/mix.", "central": "A empresa gerou lucro no período e com que qualidade?", "exec": "O resultado veio de crescer, de precificar melhor ou de cortar custos?", "kpis": ["receita", "cresc_rec", "volume", "rol_hl", "cpv", "lucro_bruto", "mg_bruta", "sgna", "mg_ebit", "mg_ebitda", "res_fin", "mg_liq", "lucro_liq"], "prompt": "A receita cresceu ou caiu — e isso veio de volume (hectolitros) ou de preço/mix (receita por hl)? As margens melhoraram em cada etapa da DRE? O resultado financeiro ajudou ou pesou? O lucro líquido reflete o operacional ou efeitos não recorrentes?", "groups": [{"t": "Indicadores de Resultado", "d": "Referem-se às linhas da demonstração de resultado (DRE): quanto a empresa vendeu, a que custo e quanto sobrou em cada etapa — da receita líquida ao lucro líquido.", "kpis": ["receita", "cpv", "lucro_bruto", "sgna", "res_fin", "lucro_liq"]}, {"t": "Indicadores de Margem", "d": "Medem a rentabilidade relativa em cada estágio da DRE (resultado ÷ receita): eficiência de custos (bruta), da operação (EBIT e EBITDA) e do resultado final (líquida).", "kpis": ["mg_bruta", "mg_ebit", "mg_ebitda", "mg_liq"]}, {"t": "Volume, Preço e Crescimento", "d": "Decompõem a variação da receita entre quantidade vendida (volume, em hectolitros) e preço/mix (receita por hectolitro): receita ≈ efeito volume + efeito preço.", "kpis": ["cresc_rec", "volume", "rol_hl"]}]}, {"id": "m2", "mx": "M2", "tag": "Caixa", "nav": "Caixa", "title": "O resultado vira dinheiro?", "sub": "A leitura da DFC, do saldo inicial ao saldo final: como o EBITDA vira caixa operacional, quanto é reinvestido, quanto vai para credores e acionistas — e por que o caixa terminou o ano maior ou menor.", "central": "Quanto do resultado se transforma em caixa e para onde esse caixa vai?", "exec": "A empresa gera caixa suficiente para investir, pagar dívida e remunerar acionistas sem se descapitalizar?", "kpis": ["saldo_ini", "ebitda", "var_cg", "fco_dfc", "fci", "fcf", "efeito_cx", "saldo_fim", "fcff", "fcfe", "capex_da", "capex_drec", "nig", "nig_rec", "tesouraria", "ciclo_caixa", "pmr", "pme", "pmp", "dl_fco"], "prompt": "Siga a cascata: o EBITDA virou caixa operacional (FCO)? O giro ajudou ou consumiu caixa? Quanto foi reinvestido (FCI) e quanto foi devolvido a acionistas/credores (FCF)? O saldo de caixa subiu ou caiu — e essa política de remuneração é sustentável frente à geração de caixa?", "groups": [{"t": "Cascata do Fluxo de Caixa (DFC)", "d": "A demonstração de fluxo de caixa, do saldo inicial ao final: como o EBITDA se converte em caixa operacional, quanto é investido (FCI) e quanto vai a acionistas e credores (FCF).", "kpis": ["saldo_ini", "ebitda", "var_cg", "fco_dfc", "fci", "fcf", "efeito_cx", "saldo_fim"]}, {"t": "Fluxo de Caixa Livre e Cobertura", "d": "Quanto de caixa sobra após o capex, disponível a credores (FCFF) e acionistas (FCFE), a intensidade de reinvestimento e a relação entre dívida líquida e geração de caixa.", "kpis": ["fcff", "fcfe", "capex_da", "capex_drec", "dl_fco"]}, {"t": "Capital de Giro e Ciclo de Caixa", "d": "Recursos presos (ou financiados) pelo ciclo operacional e os prazos de recebimento, estoque e pagamento que definem o ciclo de caixa.", "kpis": ["nig", "nig_rec", "tesouraria", "ciclo_caixa", "pmr", "pme", "pmp"]}]}, {"id": "m3", "mx": "M3", "tag": "Recursos", "nav": "Recursos", "title": "Como a empresa financia sua operação?", "sub": "Depois de entender a necessidade de caixa, descobrimos quem financia a empresa — e a que custo e prazo.", "central": "De onde vêm os recursos utilizados pela companhia?", "exec": "A estrutura de capital fortalece ou restringe a estratégia da empresa?", "kpis": ["part_terc", "part_prop", "div_bruta", "dl_abs", "db_pl", "db_ebitda", "dl_ebitda", "perfil_obr", "kd", "kd_pos", "cob", "cob_cx", "cash_conv", "liq_cor", "liq_seca", "imob_lp", "imob_pp"], "prompt": "Terceiros ou capital próprio? Prazo curto ou longo? A dívida líquida é positiva ou a empresa opera em caixa líquido? O custo da dívida é compatível com o retorno dos ativos? Há folga de liquidez e cobertura de juros?", "groups": [{"t": "Estrutura de Capital", "d": "Como o ativo é financiado — capital próprio versus de terceiros — e o perfil de vencimento (curto/longo prazo) das obrigações.", "kpis": ["part_terc", "part_prop", "perfil_obr"]}, {"t": "Endividamento e Alavancagem", "d": "O nível de dívida bruta e líquida e a alavancagem sobre o patrimônio e sobre o resultado (EBITDA).", "kpis": ["div_bruta", "dl_abs", "db_pl", "db_ebitda", "dl_ebitda"]}, {"t": "Custo e Cobertura da Dívida", "d": "O custo do endividamento (antes e após o benefício fiscal) e a folga para honrá-lo com EBITDA e caixa — incluindo a conversão do EBITDA em caixa.", "kpis": ["kd", "kd_pos", "cob", "cob_cx", "cash_conv"]}, {"t": "Liquidez e Imobilização", "d": "Capacidade de honrar as obrigações de curto prazo com ativos correntes e o grau de imobilização dos recursos de longo prazo.", "kpis": ["liq_cor", "liq_seca", "imob_lp", "imob_pp"]}]}, {"id": "m4", "mx": "M4", "tag": "Rentabilização", "nav": "Rentabilização", "title": "O capital utilizado está sendo bem remunerado?", "sub": "Muda a pergunta: não basta ganhar dinheiro — é preciso ganhar o suficiente para o capital empregado.", "central": "A empresa gera retorno adequado sobre o capital investido e o capital próprio?", "exec": "A empresa é apenas lucrativa ou efetivamente rentável?", "kpis": ["roa", "roe", "roe_mkt", "roic", "roic_ev", "spread", "nopat", "mg_nopat", "giro", "alav"], "chart": "dupont", "prompt": "O ROE vem de margem, giro ou alavancagem (DuPont)? O ROIC é consistente no tempo e supera o custo do capital (spread positivo)? A rentabilidade é robusta ou depende de endividamento?", "groups": [{"t": "Retornos sobre o Capital", "d": "Quanto a empresa retorna sobre o capital investido (ROIC), o patrimônio (ROE) e os ativos (ROA), inclusive medidos a valor de mercado.", "kpis": ["roa", "roe", "roe_mkt", "roic", "roic_ev"]}, {"t": "Decomposição DuPont", "d": "Abrem o retorno em suas alavancas: margem operacional líquida de impostos, giro dos ativos e alavancagem financeira (margem × giro × alavancagem).", "kpis": ["mg_nopat", "nopat", "giro", "alav"]}, {"t": "Criação de Valor", "d": "Compara o retorno ao custo do capital: o spread positivo indica que a empresa remunera o capital acima do seu custo.", "kpis": ["spread"]}]}, {"id": "m5", "mx": "M5", "tag": "Valor", "nav": "Valor", "title": "A empresa cria ou destrói valor?", "sub": "O ciclo converge: o retorno da operação supera o custo dos recursos? E o quanto o mercado já precifica de expectativa?", "central": "O retorno produzido pela operação supera o custo dos recursos utilizados?", "exec": "O mercado está pagando pela qualidade atual da empresa ou por expectativas futuras?", "kpis": ["roic", "kd_pos", "spread", "ev_ebitda", "pe", "pvp", "ev", "mktcap", "debt_pct", "equity_pct"], "prompt": "O spread ROIC−custo de capital é positivo e estável? Os múltiplos indicam expectativa de crescimento? Compare o ROIC ao WACC calculado em aula.", "groups": [{"t": "Valor de Mercado", "d": "Quanto o mercado paga pela empresa: capitalização do capital próprio, enterprise value e a composição entre capital próprio e dívida no valor da firma.", "kpis": ["mktcap", "ev", "equity_pct", "debt_pct"]}, {"t": "Múltiplos de Mercado", "d": "O preço relativo da empresa frente ao lucro (P/L), ao patrimônio (P/VP) e à geração operacional (EV/EBITDA).", "kpis": ["pe", "pvp", "ev_ebitda"]}, {"t": "Retorno e Custo do Capital", "d": "A base para o custo de capital e a criação de valor econômico, detalhada no painel de WACC editável abaixo.", "kpis": ["roic", "kd_pos", "spread"]}]}, {"id": "m6", "mx": "M6", "tag": "Crescimento", "nav": "Crescimento", "title": "Crescer melhora ou piora a empresa?", "sub": "Conecta estratégia e finanças: crescimento só cria valor quando o retorno marginal supera o custo do capital.", "central": "O crescimento da companhia cria valor?", "exec": "A empresa deveria crescer mais, crescer menos ou crescer diferente?", "kpis": ["cresc_rec", "cresc_vol", "cresc_rol", "g_sust", "payout", "capex_da", "capex_drec", "cresc_mkt"], "prompt": "O crescimento real está acima ou abaixo do sustentável? A empresa reinveste (baixo payout) ou distribui? O crescimento vem acompanhado de retorno?", "groups": [{"t": "Crescimento e sua Decomposição", "d": "O crescimento da receita e a que se deve — volume (quantidade) ou preço/mix.", "kpis": ["cresc_rec", "cresc_vol", "cresc_rol"]}, {"t": "Sustentabilidade do Crescimento", "d": "Quanto de crescimento a empresa financia apenas com lucros retidos (g sustentável), a política de distribuição e a intensidade de reinvestimento.", "kpis": ["g_sust", "payout", "capex_da", "capex_drec"]}, {"t": "Crescimento de Valor", "d": "A evolução do valor de mercado da empresa no período.", "kpis": ["cresc_mkt"]}]}, {"id": "m7", "mx": "M7", "tag": "Sustentabilidade", "nav": "Sustentabilidade", "title": "A criação de valor é sustentável ao longo do tempo?", "sub": "Sustentabilidade integrada à racionalidade econômica: o que ameaça ou fortalece a geração futura de caixa e retorno.", "central": "Quais fatores podem ameaçar ou fortalecer a capacidade futura de geração de caixa e retorno?", "exec": "A empresa está preservando as condições que permitem sua geração futura de valor?", "kpis": ["dl_ebitda", "cob", "cob_cx", "payout", "fcfe", "capex_da", "liq_cor", "pcld"], "prompt": "Alavancagem e cobertura confortáveis no ciclo? O payout é compatível com a geração de caixa? O reinvestimento (capex/D&A) preserva a capacidade competitiva? Riscos de commodities, câmbio, regulação e ESG.", "groups": [{"t": "Resiliência Financeira", "d": "A folga para atravessar ciclos adversos: endividamento líquido, cobertura de juros e liquidez de curto prazo.", "kpis": ["dl_ebitda", "cob", "cob_cx", "liq_cor"]}, {"t": "Geração e Retorno de Caixa", "d": "A capacidade de gerar caixa livre ao acionista e a política de distribuição frente a essa geração e ao reinvestimento.", "kpis": ["fcfe", "capex_da", "payout"]}, {"t": "Qualidade dos Ativos", "d": "O risco embutido na carteira de recebíveis (provisão para inadimplência).", "kpis": ["pcld"]}]}, {"id": "m8", "mx": "M8", "tag": "Estratégia", "nav": "Estratégia"}]};
+</script>
+<script>
+/* ============ helpers ============ */
+const A = window.__APP__;
+const IND = A.data.ind, YEARS = A.data.years;
+const yLast = YEARS[YEARS.length-1], yPrev = YEARS[YEARS.length-2];
+const nf = (n,d=1)=> (n==null||isNaN(n))?'—':n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function fmt(kind,v){
+ if(v==null||isNaN(v)) return '—';
+ if(kind==='pct') return nf(v*100,1)+'%';
+ if(kind==='x') return nf(v,2)+'×';
+ if(kind==='days') return nf(v,0)+' d';
+ if(kind==='num') return nf(v,(Math.abs(v)>=1000?0:2));
+ if(kind==='money'){ const a=Math.abs(v);
+   if(a>=1000) return 'R$ '+nf(v/1000,1)+' bi';
+   return 'R$ '+nf(v,0)+' mi'; }
+ return nf(v,1);
+}
+function fmtDelta(kind,cur,prev){
+ if(cur==null||prev==null||isNaN(cur)||isNaN(prev)) return null;
+ const d=cur-prev;
+ let txt;
+ if(kind==='pct') txt=(d>=0?'+':'')+nf(d*100,1)+' p.p.';
+ else if(kind==='money'){const ad=Math.abs(d); txt=(d>=0?'+':'−')+(ad>=1000?nf(ad/1000,1)+' bi':nf(ad,0)+' mi');}
+ else if(kind==='x') txt=(d>=0?'+':'')+nf(d,2)+'×';
+ else if(kind==='days') txt=(d>=0?'+':'')+nf(d,0)+' d';
+ else txt=(d>=0?'+':'')+nf(d,2);
+ return {txt, dir:d>0?'up':(d<0?'down':'')};
+}
+const sv=(code)=>IND[code]?IND[code].v:{};
+const availYears=(code)=>{const v=sv(code); return YEARS.filter(y=>(y in v)&&v[y]!=null);};
+const last=(code)=>{const a=availYears(code); return a.length?sv(code)[a[a.length-1]]:undefined};
+const prev=(code)=>{const a=availYears(code); return a.length>1?sv(code)[a[a.length-2]]:undefined};
+const lastYear=(code)=>{const a=availYears(code); return a.length?a[a.length-1]:yLast};
+function seriesArr(code){const v=sv(code); return YEARS.map(y=>({y, v:(y in v)?v[y]:null}));}
+
+/* ============ tiny SVG charts ============ */
+function sparkline(code){
+ const a=seriesArr(code).filter(p=>p.v!=null); if(a.length<2) return '';
+ const vs=a.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),rng=(mx-mn)||1;
+ const W=66,H=24,pad=2;
+ const pts=a.map((p,i)=>{const x=pad+i*(W-2*pad)/(a.length-1);const yy=H-pad-((p.v-mn)/rng)*(H-2*pad);return [x,yy]});
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const up=vs[vs.length-1]>=vs[0];
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${up?'var(--teal)':'var(--neg)'}" stroke-width="1.6"/><circle cx="${pts[pts.length-1][0].toFixed(1)}" cy="${pts[pts.length-1][1].toFixed(1)}" r="2" fill="${up?'var(--teal)':'var(--neg)'}"/></svg>`;
+}
+function chartFrame(w,h,inner){return `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" style="max-height:${h}px">${inner}</svg>`}
+function niceMax(m){const p=Math.pow(10,Math.floor(Math.log10(Math.abs(m)||1)));const n=m/p;let f;if(n<=1)f=1;else if(n<=2)f=2;else if(n<=5)f=5;else f=10;return f*p}
+
+// combo: revenue bars (R$ bi) + margin lines (%)
+function chartRevMargin(){
+ const yr=YEARS;
+ const rv=yr.map(y=>IND.receita.v[y]/1000); // R$ bi
+ const mb=yr.map(y=>IND.mg_bruta.v[y]), me=yr.map(y=>IND.mg_ebitda.v[y]), ml=yr.map(y=>IND.mg_liq.v[y]);
+ const W=680,H=260,L=44,Rr=40,T=16,B=30, pw=(W-L-Rr)/yr.length;
+ const rmax=niceMax(Math.max(...rv)); const mmax=niceMax(Math.max(...mb,...me,...ml));
+ const xY=y=> H-B-(y/rmax)*(H-T-B);
+ const xM=v=> H-B-(v/mmax)*(H-T-B);
+ let g='';
+ for(let i=0;i<=4;i++){const gy=T+i*(H-T-B)/4;g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}"/>`;
+   g+=`<text class="axis" x="${L-6}" y="${gy+3}" text-anchor="end">${nf(rmax*(1-i/4),0)}</text>`;
+   g+=`<text class="axis" x="${W-Rr+6}" y="${gy+3}" text-anchor="start">${nf(mmax*(1-i/4)*100,0)}%</text>`;}
+ let bars='';
+ yr.forEach((y,i)=>{const x=L+i*pw+pw*0.2,bw=pw*0.6,by=xY(rv[i]);
+   bars+=`<rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H-B-by).toFixed(1)}" fill="#cfe0dc" rx="1.5"/>`;
+   bars+=`<text class="axis" x="${(L+i*pw+pw/2).toFixed(1)}" y="${H-B+15}" text-anchor="middle">${(''+y).slice(2)}</text>`;});
+ function line(arr,color,dash){let d=arr.map((v,i)=>{const x=L+i*pw+pw/2;return (i?'L':'M')+x.toFixed(1)+' '+xM(v).toFixed(1)}).join(' ');
+   let dots=arr.map((v,i)=>{const x=L+i*pw+pw/2;return `<circle cx="${x.toFixed(1)}" cy="${xM(v).toFixed(1)}" r="2.4" fill="${color}"/>`}).join('');
+   return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" ${dash?'stroke-dasharray="4 3"':''}/>${dots}`;}
+ return chartFrame(W,H,g+bars+line(mb,'var(--gold)',1)+line(me,'var(--teal)',0)+line(ml,'var(--ink)',0));
+}
+// grouped bars for arbitrary codes (R$ mi -> bi)
+function chartBarsCodes(codes,colors,toBi){
+ const W=680,H=250,L=48,Rr=14,T=16,B=30, n=YEARS.length, gw=(W-L-Rr)/n;
+ let allv=[]; codes.forEach(c=>YEARS.forEach(y=>{let v=IND[c].v[y]; if(v!=null){allv.push(toBi?v/1000:v)}}));
+ const mx=niceMax(Math.max(...allv,0)), mn=Math.min(...allv,0), mnN=mn<0?niceMax(-mn)*-1:0;
+ const span=mx-mnN; const yb=v=> H-B-((v-mnN)/span)*(H-T-B);
+ let g=''; for(let i=0;i<=4;i++){const val=mnN+span*(1-i/4);const gy=T+i*(H-T-B)/4;
+   g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}"/><text class="axis" x="${L-6}" y="${gy+3}" text-anchor="end">${nf(val,val>100?0:1)}</text>`;}
+ const zero=yb(0);
+ let bars=''; const bw=gw*0.7/codes.length;
+ YEARS.forEach((y,i)=>{codes.forEach((c,j)=>{let v=IND[c].v[y]; if(v==null)return; if(toBi)v=v/1000;
+    const x=L+i*gw+gw*0.15+j*bw; const yy=v>=0?yb(v):zero; const hh=Math.abs(yb(v)-zero);
+    bars+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw*0.9).toFixed(1)}" height="${hh.toFixed(1)}" fill="${colors[j]}" rx="1.5"/>`;});
+   bars+=`<text class="axis" x="${(L+i*gw+gw/2).toFixed(1)}" y="${H-B+15}" text-anchor="middle">${(''+y).slice(2)}</text>`;});
+ bars+=`<line x1="${L}" x2="${W-Rr}" y1="${zero}" y2="${zero}" stroke="var(--ink3)" stroke-width="1"/>`;
+ return chartFrame(W,H,g+bars);
+}
+// stacked 100% capital structure
+function chartCapStruct(){
+ const W=680,H=250,L=40,Rr=14,T=16,B=30,n=YEARS.length,gw=(W-L-Rr)/n;
+ let g='';for(let i=0;i<=4;i++){const gy=T+i*(H-T-B)/4;g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}"/><text class="axis" x="${L-6}" y="${gy+3}" text-anchor="end">${nf(100*(1-i/4),0)}%</text>`;}
+ let bars='';const bw=gw*0.6;
+ YEARS.forEach((y,i)=>{const t=IND.part_terc.v[y],p=IND.part_prop.v[y]; if(t==null||p==null)return;
+   const x=L+i*gw+(gw-bw)/2; const ht=(t)*(H-T-B), hp=(p)*(H-T-B);
+   bars+=`<rect x="${x.toFixed(1)}" y="${(T).toFixed(1)}" width="${bw.toFixed(1)}" height="${ht.toFixed(1)}" fill="#c7d3db"/>`;
+   bars+=`<rect x="${x.toFixed(1)}" y="${(T+ht).toFixed(1)}" width="${bw.toFixed(1)}" height="${hp.toFixed(1)}" fill="var(--teal)"/>`;
+   bars+=`<text class="val" x="${(x+bw/2).toFixed(1)}" y="${(T+ht+13).toFixed(1)}" text-anchor="middle" fill="#fff">${nf(p*100,0)}</text>`;
+   bars+=`<text class="axis" x="${(L+i*gw+gw/2).toFixed(1)}" y="${H-B+15}" text-anchor="middle">${(''+y).slice(2)}</text>`;});
+ return chartFrame(W,H,g+bars);
+}
+// diverging bars spread
+function chartSpread(){
+ const W=680,H=240,L=44,Rr=14,T=16,B=30,n=YEARS.length,gw=(W-L-Rr)/n;
+ const vs=YEARS.map(y=>IND.spread.v[y]).filter(v=>v!=null);
+ const mx=niceMax(Math.max(...vs.map(Math.abs)));const yb=v=>T+(H-T-B)/2-(v/mx)*((H-T-B)/2);
+ let g='';for(let i=-2;i<=2;i++){const gy=T+(H-T-B)/2-(i/2)*((H-T-B)/2);g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}"/><text class="axis" x="${L-6}" y="${gy+3}" text-anchor="end">${nf(mx*i/2*100,0)}%</text>`;}
+ const zero=yb(0);let bars='';const bw=gw*0.55;
+ YEARS.forEach((y,i)=>{const v=IND.spread.v[y];if(v==null)return;const x=L+i*gw+(gw-bw)/2;const yy=v>=0?yb(v):zero;const hh=Math.abs(yb(v)-zero);
+   bars+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hh,0.5).toFixed(1)}" fill="${v>=0?'var(--teal)':'var(--neg)'}" rx="1.5"/>`;
+   bars+=`<text class="axis" x="${(L+i*gw+gw/2).toFixed(1)}" y="${H-B+15}" text-anchor="middle">${(''+y).slice(2)}</text>`;});
+ bars+=`<line x1="${L}" x2="${W-Rr}" y1="${zero}" y2="${zero}" stroke="var(--ink2)" stroke-width="1.2"/>`;
+ return chartFrame(W,H,g+bars);
+}
+// generic lines for pct/x codes
+function chartLines(codes,colors,kinds){
+ const W=680,H=240,L=46,Rr=14,T=16,B=30,n=YEARS.length,gw=(W-L-Rr)/n;
+ let allv=[];codes.forEach(c=>YEARS.forEach(y=>{let v=IND[c].v[y];if(v!=null)allv.push(v)}));
+ const mx=niceMax(Math.max(...allv)),mn=Math.min(...allv,0),mnN=mn<0?niceMax(-mn)*-1:0,span=(mx-mnN)||1;
+ const yb=v=>H-B-((v-mnN)/span)*(H-T-B);
+ let g='';for(let i=0;i<=4;i++){const val=mnN+span*(1-i/4);const gy=T+i*(H-T-B)/4;const isPct=kinds&&kinds[0]==='pct';
+   g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}"/><text class="axis" x="${L-6}" y="${gy+3}" text-anchor="end">${isPct?nf(val*100,0)+'%':nf(val,1)}</text>`;}
+ let xt='';YEARS.forEach((y,i)=>{xt+=`<text class="axis" x="${(L+i*gw+gw/2).toFixed(1)}" y="${H-B+15}" text-anchor="middle">${(''+y).slice(2)}</text>`;});
+ let lines='';codes.forEach((c,j)=>{const pts=YEARS.map((y,i)=>({x:L+i*gw+gw/2,v:IND[c].v[y]})).filter(p=>p.v!=null);
+   if(pts.length<1)return;const d=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+yb(p.v).toFixed(1)).join(' ');
+   lines+=`<path d="${d}" fill="none" stroke="${colors[j]}" stroke-width="2"/>`+pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${yb(p.v).toFixed(1)}" r="2.3" fill="${colors[j]}"/>`).join('');});
+ const zero=mnN<0?`<line x1="${L}" x2="${W-Rr}" y1="${yb(0)}" y2="${yb(0)}" stroke="var(--ink3)" stroke-width="1"/>`:'';
+ return chartFrame(W,H,g+zero+lines+xt);
+}
+function legend(items){return `<div class="legend">`+items.map(it=>`<span><i style="background:${it.c}"></i>${it.l}</span>`).join('')+`</div>`}
+
+/* ============ render KPIs ============ */
+function kpiCard(code){
+ const m=IND[code]; if(!m) return '';
+ const cur=last(code), pv=prev(code);
+ const av=availYears(code); const ly=av.length?av[av.length-1]:yLast; const py=av.length>1?av[av.length-2]:null;
+ const d=fmtDelta(m.kind,cur,pv);
+ const chip=d?`<span class="chip ${d.dir}">${d.txt}</span>`:'';
+ const prevTxt=(pv!=null&&!isNaN(pv)&&py!=null)?`<span class="chip">${(''+py).slice(2)}: ${fmt(m.kind,pv)}</span>`:'';
+ const staleTag=(ly!==yLast)?`<span class="chip" style="background:#f0e6cf;color:#8a6d2f" title="Indicador não recalculado para ${yLast}">${ly}</span>`:'';
+ return `<div class="kpi">
+   <div class="lab">${m.label}</div>
+   <div class="val">${fmt(m.kind,cur)}${(m.unit&&m.kind==='num')?`<span class="u">${m.unit}</span>`:''}</div>
+   <div class="row">${chip}${prevTxt}${staleTag}</div>
+   ${sparkline(code)}
+   ${m.formula?`<div class="fml">${m.formula}</div>`:''}
+   ${m.desc?`<div class="kdesc">${m.desc}</div>`:''}
+ </div>`;
+}
+function kpiGrid(codes){return `<div class="kpis">`+codes.map(kpiCard).join('')+`</div>`}
+function kpiGroups(groups){return groups.map(g=>`<div class="kgroup">
+   <div class="kgh"><span class="kgt">${g.t}</span><span class="kgline"></span></div>
+   ${g.d?`<p class="kgd">${g.d}</p>`:''}
+   ${kpiGrid(g.kpis)}
+ </div>`).join('');}
+
+/* factual readings (no judgement) */
+function reading(items){ // items: [{code,label?}]
+ const lis=items.map(it=>{const m=IND[it.code];const cur=last(it.code),pv=prev(it.code);const d=fmtDelta(m.kind,cur,pv);
+   const av=availYears(it.code);const ly=av.length?av[av.length-1]:yLast;const py=av.length>1?av[av.length-2]:null;
+   return `<li>${it.label||m.label}: <b>${fmt(m.kind,cur)}</b> em ${ly}${(pv!=null&&py!=null)?` <span style="color:var(--ink3)">(${py}: ${fmt(m.kind,pv)}${d?', '+d.txt:''})</span>`:''}</li>`}).join('');
+ return `<div class="reading"><div class="rk">Leitura factual dos dados · ${A.data.years[0]}–${yLast}</div><ul>${lis}</ul></div>`;
+}
+
+/* ============ modules ============ */
+function waccPanel(){
+ return `<div class="waccbox">
+   <div class="wt">Custo de capital (WACC) e criação de valor econômico · ${yLast}</div>
+   <div class="ws">Parâmetros do CAPM editáveis (campos em destaque) — recalculam o WACC, o spread econômico e o EVA ao vivo, e são salvos junto com as notas do grupo. Valores iniciais ilustrativos em base BRL; ajuste às premissas de aula.</div>
+   <div class="wgrid">
+     <label>Taxa livre de risco Rf (%)<input type="number" step="0.1" data-note="wacc_rf" value="${(A.meta.wacc&&A.meta.wacc.rf)||10.5}"></label>
+     <label>Prêmio de risco de mercado (%)<input type="number" step="0.1" data-note="wacc_erp" value="${(A.meta.wacc&&A.meta.wacc.erp)||6.0}"></label>
+     <label>Beta (β)<input type="number" step="0.05" data-note="wacc_beta" value="${(A.meta.wacc&&A.meta.wacc.beta)||0.65}"></label>
+   </div>
+   <div class="wout">
+     <div class="wcell"><span class="wk">Ke — custo do capital próprio (CAPM)</span><span class="wv" id="w_ke">—</span></div>
+     <div class="wcell"><span class="wk">Kd após IR</span><span class="wv" id="w_kd">—</span></div>
+     <div class="wcell"><span class="wk">Pesos PL / Dívida (EV)</span><span class="wv" id="w_wts">—</span></div>
+     <div class="wcell hl"><span class="wk">WACC</span><span class="wv" id="w_wacc">—</span></div>
+     <div class="wcell"><span class="wk">ROIC</span><span class="wv" id="w_roic">—</span></div>
+     <div class="wcell hl"><span class="wk">Spread econômico (ROIC − WACC)</span><span class="wv" id="w_spr">—</span></div>
+     <div class="wcell hl2"><span class="wk">EVA · Lucro econômico</span><span class="wv" id="w_eva">—</span></div>
+     <div class="wcell"><span class="wk">Capital investido (médio)</span><span class="wv" id="w_ci">—</span></div>
+   </div>
+   <div class="wnote" id="w_verdict">—</div>
+ </div>`;
+}
+function computeWACC(){
+ const box=document.getElementById('w_wacc'); if(!box) return;
+ const gv=k=>{const el=document.querySelector('[data-note="'+k+'"]');return el?parseFloat((el.value+'').replace(',','.')):NaN;};
+ const rf=gv('wacc_rf')/100, erp=gv('wacc_erp')/100, beta=gv('wacc_beta');
+ const ke=rf+beta*erp;
+ const kd=last('kd_pos'), we=last('equity_pct'), wd=last('debt_pct'), roic=last('roic'), nopat=last('nopat');
+ const ci=(roic&&isFinite(roic))?nopat/roic:NaN;
+ const wacc=we*ke+wd*kd;
+ const spr=roic-wacc, eva=spr*ci;
+ const p1=x=>isFinite(x)?nf(x*100,1)+'%':'—';
+ const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
+ set('w_ke',p1(ke)); set('w_kd',p1(kd));
+ set('w_wts',isFinite(we)?nf(we*100,0)+'% / '+nf(wd*100,0)+'%':'—');
+ set('w_wacc',p1(wacc)); set('w_roic',p1(roic)); set('w_spr',(spr>=0?'+':'')+p1(spr));
+ set('w_eva',isFinite(eva)?'R$ '+nf(eva/1000,1)+' bi':'—');
+ set('w_ci',isFinite(ci)?'R$ '+nf(ci/1000,1)+' bi':'—');
+ const vd=document.getElementById('w_verdict');
+ if(vd&&isFinite(spr)){
+   const cria=spr>=0;
+   vd.innerHTML=`Com esses parâmetros, o WACC é <b>${p1(wacc)}</b> e o ROIC é <b>${p1(roic)}</b>: o spread econômico é <b>${(spr>=0?'+':'')+p1(spr)}</b>, então a empresa <b>${cria?'cria':'destrói'} valor</b> sobre o capital investido. O EVA (lucro econômico) do período é de <b>R$ ${nf(eva/1000,1)} bi</b> — o retorno ${cria?'acima':'abaixo'} do custo de capital aplicado sobre R$ ${nf(ci/1000,1)} bi de capital investido.`;
+ }
+}
+function moduleSection(mod){
+ if(mod.id==='empresa') return empresaSection(mod);
+ if(mod.id==='m8') return m8Section(mod);
+ let chart='';
+ if(mod.chart==='revmargin') chart=`<div class="chartcard"><div class="ct">Receita e margens ao longo do tempo</div><div class="cs">Barras: Receita Líquida (R$ bi, esc. esq.) · Linhas: margens (%, esc. dir.)</div>${chartRevMargin()}${legend([{c:'#cfe0dc',l:'Receita (R$ bi)'},{c:'var(--gold)',l:'Margem Bruta'},{c:'var(--teal)',l:'Margem EBITDA'},{c:'var(--ink)',l:'Margem Líquida'}])}</div>`;
+ if(mod.chart==='cash') chart=`<div class="chartcard"><div class="ct">Conversão em caixa</div><div class="cs">EBITDA Ajustado × FCFF × FCFE (R$ bi)</div>${chartBarsCodes(['ebitda','fcff','fcfe'],['#c7d3db','var(--teal)','var(--gold)'],true)}${legend([{c:'#c7d3db',l:'EBITDA Aj.'},{c:'var(--teal)',l:'FCFF'},{c:'var(--gold)',l:'FCFE'}])}</div>`;
+ if(mod.chart==='capstruct') chart=`<div class="chartcard"><div class="ct">Estrutura de capital</div><div class="cs">Composição do passivo+PL — Capital de Terceiros × Capital Próprio (%)</div>${chartCapStruct()}${legend([{c:'#c7d3db',l:'Terceiros'},{c:'var(--teal)',l:'Próprio'}])}</div>`;
+ if(mod.chart==='dupont') chart=dupontCard();
+ if(mod.chart==='spread') chart=`<div class="chartcard"><div class="ct">Spread econômico · ROIC − Kd (após IR)</div><div class="cs">Proxy de criação de valor sobre o capital de terceiros; acima de zero, o retorno supera o custo da dívida. Para o veredito completo, comparar ROIC ao WACC calculado em aula.</div>${chartSpread()}</div>`;
+ if(mod.chart==='growth') chart=`<div class="chartcard"><div class="ct">Crescimento real × sustentável</div><div class="cs">Crescimento da Receita × g sustentável = ROE × (1 − payout) (%)</div>${chartLines(['cresc_rec','g_sust'],['var(--ink)','var(--teal)'],['pct'])}${legend([{c:'var(--ink)',l:'Cresc. Receita'},{c:'var(--teal)',l:'g sustentável'}])}</div>`;
+ if(mod.chart==='leverage') chart=`<div class="chartcard"><div class="ct">Alavancagem × cobertura</div><div class="cs">Dívida Líquida/EBITDA (×) e Cobertura EBITDA/Juros (×)</div>${chartLines(['dl_ebitda','cob'],['var(--neg)','var(--teal)'],['x'])}${legend([{c:'var(--neg)',l:'DL/EBITDA'},{c:'var(--teal)',l:'Cobertura'}])}</div>`;
+ return `<section class="section" id="${mod.id}" data-mx="${mod.mx}">
+   <div class="eyebrow"><span class="mx">${mod.mx}</span><span class="tag">${mod.tag}</span><span class="rule"></span></div>
+   <h2 class="sec-title">${mod.title}</h2>
+   <p class="sec-sub">${mod.sub}</p>
+   <div class="qgrid">
+     <div class="qcard"><div class="qk">Pergunta central</div><div class="qt">${mod.central}</div></div>
+     <div class="qcard exec"><div class="qk">Pergunta executiva</div><div class="qt">${mod.exec}</div></div>
+   </div>
+   <div class="panel-h"><span class="h">Painel de indicadores</span><span class="note">valor de ${yLast}; chip = variação vs ${yPrev}; minigráfico = ${A.data.years[0]}–${yLast}</span></div>
+   ${mod.groups?kpiGroups(mod.groups):kpiGrid(mod.kpis)}
+   ${mod.id==='m5'?waccPanel():''}
+   ${chart}
+   ${mod.reading?reading(mod.reading):''}
+   ${notesBlock(mod.id,mod.prompt)}
+ </section>`;
+}
+
+function dupontCard(){
+ const ml=last('mg_liq'),g=last('giro'),al=last('alav'),roe=last('roe');
+ const prod=(ml!=null&&g!=null&&al!=null)?ml*g*al:null;
+ const gap=(prod!=null&&roe!=null)?`ROE reportado (lucro do controlador / PL médio): <b>${fmt('pct',roe)}</b>. A pequena diferença vem da definição de lucro (participação de minoritários) e do uso de médias — um bom ponto de discussão.`:'';
+ return `<div class="chartcard"><div class="ct">Decomposição DuPont do ROE · ${yLast}</div><div class="cs">Onde nasce o retorno do acionista</div>
+  <div class="dupont">
+   <div class="f"><div class="fl">Margem Líquida</div><div class="fv">${fmt('pct',ml)}</div></div>
+   <div class="op">×</div>
+   <div class="f"><div class="fl">Giro dos Ativos</div><div class="fv">${fmt('x',g)}</div></div>
+   <div class="op">×</div>
+   <div class="f"><div class="fl">Alavancagem</div><div class="fv">${fmt('x',al)}</div></div>
+   <div class="op">=</div>
+   <div class="f res"><div class="fl">ROE (DuPont)</div><div class="fv">${fmt('pct',prod)}</div></div>
+  </div>
+  <div class="cs" style="margin-top:10px">Lê-se: rentabilidade (margem), eficiência no uso de ativos (giro) e uso de capital de terceiros (alavancagem). Um ROE alto sustentado por alavancagem carrega mais risco do que um ROE alto vindo de margem e giro. ${gap}</div>
+ </div>`;
+}
+
+function empresaSection(mod){
+ const e=A.meta.empresa;
+ const facts=A.meta.facts.map(f=>`<div><span class="fl">${f[0]}</span><span class="fv">${f[1]}</span></div>`).join('');
+ const qa=e.map(x=>`<div class="item"><div class="q"><span class="i">›</span>${x.q}</div><div class="a">${x.a}</div></div>`).join('');
+ return `<section class="section" id="empresa" data-mx="00">
+  <div class="eyebrow"><span class="mx">00</span><span class="tag">Entender o negócio</span><span class="rule"></span></div>
+  <div class="emp-hero">
+    <div class="tk">${A.meta.ticker}</div>
+    <h2>${A.meta.name}</h2>
+    <div class="desc">${A.meta.descricao}</div>
+    <div class="emp-facts">${facts}</div>
+  </div>
+  <p class="sec-sub">Antes de qualquer cálculo, o grupo precisa compreender como a empresa realmente funciona. As respostas abaixo são um ponto de partida — revise, conteste e aprofunde com o relatório anual, releases e o formulário de referência.</p>
+  <div class="qa">${qa}</div>
+  ${notesBlock('empresa','Refine o entendimento do negócio: o que falta, o que muda a tese, quais premissas precisam ser checadas nas fontes primárias?')}
+ </section>`;
+}
+
+/* M8 synthesis */
+function scLine(dim,codes){
+ const lines=codes.map(c=>`<div class="line"><span class="ml">${IND[c].label}</span><span class="mv">${fmt(IND[c].kind,last(c))}</span></div>`).join('');
+ return `<div class="sc"><div class="d">${dim}</div>${lines}</div>`;
+}
+function m8Section(mod){
+ const cards=[
+  scLine('Resultado',['cresc_rec','mg_ebitda','mg_liq']),
+  scLine('Caixa',['fcff','ciclo_caixa','capex_da']),
+  scLine('Endividamento',['dl_ebitda','cob','part_terc']),
+  scLine('Rentabilidade',['roic','roe','roa']),
+  scLine('Valor',['spread','ev_ebitda','pvp']),
+  scLine('Crescimento',['cresc_rec','g_sust','payout']),
+ ].join('');
+ const recs=[1,2,3].map(n=>`<div class="rec"><div class="rh"><span class="rn">${n}</span><span class="rt">Recomendação estratégica ${n}</span></div>
+   <textarea data-note="m8_rec${n}" placeholder="Descreva a decisão estratégica (ex.: reduzir ritmo de expansão; recomprar ações; migrar mix para premium…)"></textarea>
+   <div class="chain">
+     <div class="c"><div class="ck">Decisão</div><input data-note="m8_r${n}_dec" placeholder="o que fazer"/></div>
+     <div class="c"><div class="ck">Impacto operacional</div><input data-note="m8_r${n}_op" placeholder="volume, margem, capex…"/></div>
+     <div class="c"><div class="ck">Impacto financeiro</div><input data-note="m8_r${n}_fin" placeholder="FCF, dívida, WACC…"/></div>
+     <div class="c"><div class="ck">Impacto no valor</div><input data-note="m8_r${n}_val" placeholder="EV, múltiplo, risco"/></div>
+   </div></div>`).join('');
+ return `<section class="section" id="m8" data-mx="M8">
+   <div class="eyebrow"><span class="mx">M8</span><span class="tag">Estratégia · Síntese</span><span class="rule"></span></div>
+   <h2 class="sec-title">O que a empresa deveria fazer?</h2>
+   <p class="sec-sub">Não introduza novas análises. Use tudo o que foi construído de M1 a M7 para montar e defender a tese diante do comitê.</p>
+   <div class="panel-h"><span class="h">Onde a empresa está · placar ${yLast}</span><span class="note">leitura automática dos indicadores-chave</span></div>
+   <div class="scorecard">${cards}</div>
+   <div class="notes"><label><span class="dot"></span>1 · Onde a empresa está?</label>
+     <textarea data-note="m8_onde" placeholder="Resultado, caixa, endividamento, rentabilidade, valor, crescimento e riscos — em poucas linhas, o retrato atual."></textarea></div>
+   <div class="notes"><label><span class="dot"></span>2 · Como chegou até aqui?</label>
+     <textarea data-note="m8_como" placeholder="Quais decisões estratégicas (M&A, capex, mix, alavancagem, dividendos) explicam a situação atual?"></textarea></div>
+   <div class="notes"><label><span class="dot"></span>3 · Para onde parece estar indo?</label>
+     <textarea data-note="m8_para" placeholder="Guidance, plano estratégico, capex anunciado, M&A, expansão, desalavancagem, dividendos, novos produtos e mercados."></textarea></div>
+   <div class="panel-h" style="margin-top:24px"><span class="h">4 · O que o grupo faria?</span><span class="note">no máximo três recomendações — cada uma com o encadeamento causal completo</span></div>
+   ${recs}
+   ${notesBlock('m8_tese','Tese final do comitê: em uma frase, compre / mantenha / evite — e por quê.')}
+ </section>`;
+}
+
+function notesBlock(id,prompt){
+ return `<div class="notes"><label><span class="dot"></span>Análise do grupo<span class="saved" id="sv_${id}">salvo ✓</span></label>
+   <textarea data-note="${id}" placeholder="${prompt||'Registre aqui a leitura do grupo.'}"></textarea></div>`;
+}
+
+/* ============ boot ============ */
+document.getElementById('coName').textContent=A.meta.name;
+document.getElementById('coMeta').textContent=A.meta.ticker+' · '+A.meta.setor;
+document.getElementById('yrBadge').textContent=yLast;
+if(A.meta.nota2025){document.getElementById('footnote').innerHTML=A.meta.nota2025;}
+document.title=A.meta.name+' · Racionalidade Financeira M1–M8';
+
+const MODS=A.modules;
+document.getElementById('main').innerHTML=MODS.map(moduleSection).join('');
+
+// spine
+const rail=document.getElementById('rail');
+MODS.forEach(m=>{const b=document.createElement('button');b.className='station';b.dataset.target=m.id;
+ b.innerHTML=`<span class="node">${m.mx==='00'?'0':(m.mx[0]==='M'?m.mx.slice(1):m.mx)}</span><span class="lbl"><span class="mx">${m.mx}</span><span class="nm">${m.nav}</span></span>`;
+ b.onclick=()=>document.getElementById(m.id).scrollIntoView({behavior:'smooth',block:'start'});
+ rail.appendChild(b);});
+// mobile nav
+const mob=document.getElementById('mobnav');
+MODS.forEach(m=>{const b=document.createElement('button');b.dataset.target=m.id;b.textContent=(m.mx==='00'?'Empresa':m.mx+' · '+m.nav);
+ b.onclick=()=>document.getElementById(m.id).scrollIntoView({behavior:'smooth',block:'start'});mob.appendChild(b);});
+
+// scroll spy
+const stations=[...document.querySelectorAll('.station')];
+const mobbtns=[...mob.children];
+const sections=MODS.map(m=>document.getElementById(m.id));
+const railfill=document.getElementById('railfill');
+function spy(){
+ let idx=0;const y=window.scrollY+120;
+ sections.forEach((s,i)=>{if(s.offsetTop<=y)idx=i;});
+ stations.forEach((st,i)=>{st.classList.toggle('active',i===idx);st.classList.toggle('done',i<idx);});
+ mobbtns.forEach((b,i)=>b.classList.toggle('active',i===idx));
+ const node=stations[idx];if(node){const railTop=rail.getBoundingClientRect().top;const nb=node.querySelector('.node').getBoundingClientRect();
+   railfill.style.height=Math.max(0,(nb.top+nb.height/2)-railTop-8)+'px';}
+ const act=mobbtns[idx];if(act&&act.scrollIntoView)act.scrollIntoView({inline:'center',block:'nearest'});
+}
+window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
+
+// notes persistence
+const KEY='ic_notes_'+A.meta.key;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){store={}}
+function flash(id){const el=document.getElementById('sv_'+id);if(el){el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1200);}}
+document.querySelectorAll('[data-note]').forEach(el=>{
+ const k=el.dataset.note;if(store[k]!=null)el.value=store[k];
+ el.addEventListener('input',()=>{store[k]=el.value;try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+   const sec=el.closest('.section');if(sec)flash(sec.id.startsWith('m8')?'m8_tese':sec.id);
+   if(k.startsWith('wacc_'))computeWACC();});
+});
+computeWACC();
+// actions
+document.getElementById('btnPrint').onclick=()=>window.print();
+document.getElementById('btnClear').onclick=()=>{if(confirm('Apagar todas as notas do grupo salvas neste navegador?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}};
+document.getElementById('btnExport').onclick=()=>{
+ const payload={empresa:A.meta.name,ticker:A.meta.ticker,ano:yLast,exportado_em:new Date().toISOString(),notas:store};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='analise_'+A.meta.key+'.json';a.click();
+};
+</script>
+</body>
+</html>
