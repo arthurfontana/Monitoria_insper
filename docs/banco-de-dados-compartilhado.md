@@ -56,6 +56,43 @@ As chamadas são `POST` com `Authorization: Bearer <token>` e corpo JSON com o c
 > Upstash (console.upstash.com → o banco → aba REST API), e coloque só em `.env.local` (ignorado pelo git) e nas
 > variáveis de ambiente do projeto novo na Vercel.
 
+### 3.1 Variáveis que a Monitoria precisa (só os NOMES; valores nunca aqui)
+
+**Obrigatórias (banco):**
+
+| Variável da Monitoria | Copiar o valor de (app de inglês, na Vercel) | O que é |
+|---|---|---|
+| `MONITORIA_KV_REST_API_URL` | `STORAGE_KV_REST_API_URL` | URL REST do banco Upstash (começa com `https://` e termina em `.upstash.io`) |
+| `MONITORIA_KV_REST_API_TOKEN` | `STORAGE_KV_REST_API_TOKEN` | Token de acesso total ao banco |
+
+**Opcional:**
+
+| Variável | Para quê |
+|---|---|
+| `MONITORIA_KV_REST_API_READ_ONLY_TOKEN` | Token somente leitura (aba REST API do banco no console da Upstash). Útil para telas que só consultam, pois não consegue escrever nem apagar. |
+| `MONITORIA_KEY_PREFIX` | Prefixo das chaves; valor `mon:` em produção e `mon:test:` em desenvolvimento/teste (ver seção 5, regra 5). O código deve usar `mon:` como padrão se ausente. |
+
+Outras variáveis (senha de acesso, chave de assinatura de sessão, chaves de IA etc.) dependem do que a Monitoria
+for ter; a sessão que a construir deve acrescentá-las **neste quadro**, só com o nome e a finalidade.
+
+**Onde conseguir os valores (qualquer um dos dois caminhos):**
+
+1. **Vercel** → projeto do app de inglês (`business-result-app`) → Settings → Environment Variables → ícone do olho
+   ao lado de `STORAGE_KV_REST_API_URL` e `STORAGE_KV_REST_API_TOKEN`; ou
+2. **Upstash** (console.upstash.com) → o banco → aba **REST API** → `UPSTASH_REDIS_REST_URL` e
+   `UPSTASH_REDIS_REST_TOKEN`.
+
+**Onde colocar os valores:**
+
+- Desenvolvimento: arquivo `.env.local` na raiz do projeto da Monitoria (confirmar que `.env*` está no `.gitignore`).
+- Produção: **projeto Vercel novo da Monitoria** → Settings → Environment Variables, com os nomes `MONITORIA_*`
+  da tabela acima (Production e Preview).
+
+Por que o nome `MONITORIA_*` e não `STORAGE_*`: assim os dois projetos nunca se confundem, e a Monitoria não depende
+da integração Storage do app de inglês (que não deve ser mexida).
+
+---
+
 ## DECISÃO TOMADA (09/12/2026): Opção A
 
 O usuário escolheu a **Opção A**: mesmo banco Upstash do app de inglês, com prefixo **`mon:`** em todas as chaves.
@@ -173,7 +210,7 @@ inglês, para que os dois projetos não se confundam. Os **valores** são os mes
 2. Criar o projeto da Monitoria **neste repositório**, independente do `business-result-app`
    (framework livre; o app de inglês é Next.js 16 + React 19 + TypeScript, mas não há obrigação de igualar).
 3. Criar `src/lib/keys.ts` (ou equivalente) com a função `k()` e **todas** as chaves.
-4. Pedir ao usuário as credenciais (ou onde achá-las, seção 3). Colocar só em `.env.local` e garantir que
+4. Pedir ao usuário os valores das variáveis da seção 3.1 (ele sabe onde achar; está explicado lá). Colocar só em `.env.local` e garantir que
    `.env*` está no `.gitignore` **antes** do primeiro commit. Fornecer um `.env.example` com os nomes e **sem**
    valores.
 5. Desenvolver com prefixo **`mon:test:`** (seção 5, regra 5) e só depois passar para `mon:`.
